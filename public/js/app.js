@@ -135,7 +135,7 @@ async function onSearch(ev) {
   const [lo, hi] = bpmRange();
   const bpm = (lo + hi) / 2;
   const tol = (hi - lo) / 2;
-  const genre = $("genre").value.trim().slice(0, 60);
+  const genre = genreQuery();
   const [from, to] = currentYears();
   $("search-btn").disabled = true;
   setStatus("st.searching");
@@ -160,7 +160,13 @@ async function onSearch(ev) {
   } finally {
     $("search-btn").disabled = false;
     renderResults();
+    if (state.all.length) scrollToEl($("step2"), "start");
   }
+}
+
+function scrollToEl(el, block) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block });
 }
 
 function showMore() {
@@ -316,6 +322,8 @@ function rerender() {
   renderExport();
   renderPlaylist();
   renderResults();
+  renderGenreChips();
+  drawTempo();
 }
 
 const bpmRange = () => [Number($("bpm-lo").value), Number($("bpm-hi").value)];
@@ -338,30 +346,59 @@ function setupTempo() {
     $("dual").style.setProperty("--lo", `${((a - min) / (max - min)) * 100}%`);
     $("dual").style.setProperty("--hi", `${((b - min) / (max - min)) * 100}%`);
     $("bpm-label").textContent = a === b ? `${a}` : `${a} – ${b}`;
-    for (const c of document.querySelectorAll("#presets .chip")) {
-      const m = Number(c.dataset.bpm);
-      c.setAttribute("aria-pressed", String(a === m - 3 && b === m + 3));
-    }
+    $("fit").textContent = t("fit", { activity: t(`preset.${activityFor((a + b) / 2)}`) });
     // het handvat dat het laatst bewogen is, komt bovenaan zodat beide bereikbaar blijven
     if (moved === "lo") { lo.style.zIndex = "2"; hi.style.zIndex = "1"; }
     if (moved === "hi") { hi.style.zIndex = "2"; lo.style.zIndex = "1"; }
   };
   lo.addEventListener("input", () => draw("lo"));
   hi.addEventListener("input", () => draw("hi"));
-  for (const c of document.querySelectorAll("#presets .chip")) {
-    c.addEventListener("click", () => {
-      const m = Number(c.dataset.bpm);
-      lo.value = String(Math.max(min, m - 3));
-      hi.value = String(Math.min(max, m + 3));
-      draw();
-    });
-  }
+  drawTempo = draw;
   draw();
+}
+
+// Ter info: bij welke activiteit past dit tempo het best (grenzen halverwege 95/110/150/170/185 BPM).
+function activityFor(bpm) {
+  if (bpm < 102.5) return "cool";
+  if (bpm < 130) return "walk";
+  if (bpm < 160) return "jog";
+  if (bpm < 177.5) return "run";
+  return "sprint";
+}
+let drawTempo = () => {};
+
+// Genre-keuze: tik = opnemen, nog eens tikken = uitsluiten, nog eens = uit.
+const GENRES = ["pop", "rock", "dance", "electronic", "house", "techno", "hip hop", "r&b", "soul", "funk", "disco", "jazz", "reggae", "latin", "indie", "metal", "country", "punk", "folk", "blues"];
+const genreSel = new Map();
+function renderGenreChips() {
+  $("genre-chips").replaceChildren(
+    ...GENRES.map((g) => {
+      const st = genreSel.get(g) || "";
+      const b = h("button", { type: "button", class: "chip", "data-state": st, "aria-pressed": String(st === "inc") }, g);
+      if (st === "exc") b.setAttribute("aria-label", `${g}: ${t("genre.excluded")}`);
+      b.addEventListener("click", () => {
+        const next = { "": "inc", inc: "exc", exc: "" }[genreSel.get(g) || ""];
+        if (next) genreSel.set(g, next);
+        else genreSel.delete(g);
+        renderGenreChips();
+        $("genre-chips").querySelector(`[data-g="${CSS.escape(g)}"]`)?.focus();
+      });
+      b.dataset.g = g;
+      return b;
+    }),
+  );
+}
+function genreQuery() {
+  const inc = GENRES.filter((g) => genreSel.get(g) === "inc");
+  const exc = GENRES.filter((g) => genreSel.get(g) === "exc").map((g) => `-${g.replace(/\s+/g, " -")}`);
+  const typed = $("genre").value.trim();
+  return [[...inc, typed].filter(Boolean).join(", "), ...exc].filter(Boolean).join(" ").slice(0, 200);
 }
 
 function init() {
   setupYears();
   setupTempo();
+  renderGenreChips();
   for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang) && rerender());
   $("search-form").addEventListener("submit", onSearch);
   $("csv-btn").addEventListener("click", downloadCsv);
@@ -380,6 +417,7 @@ function init() {
     renderPlaylist();
     saveDraft();
     setStatus("st.addedAll", "", { n: added });
+    scrollToEl($("copy-btn"), "center");
   });
   $("clear-btn").addEventListener("click", () => {
     if (state.playlist.items.length && confirm(t("confirm.clear"))) updateItems([]);

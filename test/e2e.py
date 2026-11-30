@@ -169,6 +169,45 @@ with sync_playwright() as p:
     pg.click("#add-all")
     assert pg.locator("#pl-list .row").count() == min(total, 1000), (total, pg.locator("#pl-list .row").count())
     assert "toegevoegd" in pg.inner_text("#status")
+
+    # drie stappen, tempo-info, genre-chips, scroll naar kopieerknop
+    assert [pg.inner_text(f"#h-step{i} .num") for i in (1, 2, 3)] == ["1", "2", "3"]
+    assert pg.locator("#presets, .chip[data-bpm]").count() == 0
+    def setb(a, c):
+        pg.evaluate("([a, c]) => { const lo = document.getElementById('bpm-lo'), hi = document.getElementById('bpm-hi'); lo.value = 40; hi.value = 220; lo.value = a; hi.value = c; lo.dispatchEvent(new Event('input')); hi.dispatchEvent(new Event('input')); }", [a, c])
+        return pg.inner_text("#fit")
+    assert "Wandelen" in setb(105, 115) and "Joggen" in setb(147, 153) and "Lopen" in setb(167, 173) and "Sprint" in setb(182, 188) and "Cooldown" in setb(90, 98)
+    pg.click("[data-lang=en]")
+    assert "Sprint" in pg.inner_text("#fit") or "Cooldown" in pg.inner_text("#fit")
+    assert "suits best" in pg.inner_text("#fit")
+    pg.click("[data-lang=nl]")
+    setb(98, 102)
+    pg.click("#genre-chips [data-g='hip hop']")
+    assert pg.get_attribute("#genre-chips [data-g='hip hop']", "data-state") == "inc"
+    pg.click("#genre-chips [data-g='hip hop']")
+    assert pg.get_attribute("#genre-chips [data-g='hip hop']", "data-state") == "exc"
+    pg.click("#genre-chips [data-g='hip hop']")
+    assert pg.get_attribute("#genre-chips [data-g='hip hop']", "data-state") == ""
+    # chips voeren echt het filter: pop opnemen, rock uitsluiten
+    setb(118, 122)
+    pg.fill("#genre", "")
+    pg.click("#genre-chips [data-g='pop']")
+    pg.click("#search-btn")
+    wait_until(lambda: "gevonden" in pg.inner_text("#status") and pg.is_enabled("#search-btn"))
+    n_pop = int(pg.inner_text("#status").split()[0])
+    pg.click("#genre-chips [data-g='rock']"); pg.click("#genre-chips [data-g='rock']")
+    pg.click("#search-btn")
+    wait_until(lambda: "gevonden" in pg.inner_text("#status") and pg.is_enabled("#search-btn"))
+    assert int(pg.inner_text("#status").split()[0]) < n_pop
+    # na zoeken staat stap 2 in beeld; na 'alles toevoegen' de kopieerknop
+    pg.evaluate("window.scrollTo(0, 0)")
+    pg.click("#search-btn")
+    wait_until(lambda: pg.is_enabled("#search-btn"))
+    wait_until(lambda: pg.evaluate("document.getElementById('step2').getBoundingClientRect().top < 300"))
+    pg.evaluate("window.scrollTo(0, 0)")
+    pg.click("#add-all")
+    wait_until(lambda: pg.evaluate("(() => { const r = document.getElementById('copy-btn').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()"))
+    assert pg.evaluate("getComputedStyle(document.getElementById('add-all')).backgroundColor") == "rgb(36, 138, 61)"
     b.close()
 print("page errors:", errors)
 print("csp:", csp)

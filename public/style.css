@@ -8,6 +8,7 @@
   --accent: #0071e3;
   --accent-ink: #ffffff;
   --good: #248a3d;
+  --go: #248a3d;
   --bad: #d70015;
   --radius: 20px;
 }
@@ -206,3 +207,20 @@ footer a { color: inherit; }
 
 .bmc-link { display: inline-block; margin-bottom: 12px; }
 .bmc { display: block; width: 170px; max-width: 100%; height: auto; background: #fff; border-radius: 12px; padding: 6px 10px; }
+
+/* drie stappen */
+.step-title { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; }
+.step-title .num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 1rem; font-weight: 700; }
+.step-sub { margin: 0 0 16px; font-size: 0.92rem; }
+.sub-title { margin: 26px 0 10px; font-size: 1.15rem; letter-spacing: -0.01em; }
+.fit { margin: 0; text-align: center; font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+button.good { background: var(--go); color: #fff; font-weight: 600; }
+.genre-block { display: flex; flex-direction: column; gap: 8px; }
+.genre-block .lbl { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.genre-block .chips { justify-content: flex-start; margin: 0; gap: 6px; }
+.chips.genres .chip { padding: 6px 13px; font-size: 0.9rem; }
+.chip[data-state="inc"]::before { content: "\2713\00a0"; }
+.chip[data-state="exc"] { background: var(--bad); color: #fff; text-decoration: line-through; }
+.chip[data-state="exc"]::before { content: "\2212\00a0"; text-decoration: none; display: inline-block; }
+.genre-block label { margin-top: 6px; }
+html { scroll-padding-top: 12px; }

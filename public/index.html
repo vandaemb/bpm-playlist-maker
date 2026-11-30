@@ -27,7 +27,9 @@
       <p data-i18n="hero.sub"></p>
     </section>
 
-    <section class="card" aria-label="BPM">
+    <section class="card step" id="step1" aria-labelledby="h-step1">
+      <h2 id="h-step1" class="step-title"><span class="num" aria-hidden="true">1</span><span data-i18n="step1.title">Kies je tempo en genre</span></h2>
+      <p class="step-sub muted" data-i18n="step1.sub"></p>
       <form id="search-form" novalidate>
         <div class="tempo">
           <div class="bpm-big"><span id="bpm-label">145 – 155</span><small data-i18n="bpm.label">Tempo (BPM)</small></div>
@@ -37,27 +39,16 @@
             <input id="bpm-hi" type="range" min="40" max="220" step="1" value="155" data-i18n-aria="bpm.hi" aria-label="max BPM">
           </div>
           <p class="hint" data-i18n="bpm.hint"></p>
-        </div>
-        <div class="chips" id="presets">
-          <button type="button" class="chip" data-bpm="110" data-i18n="preset.walk">Wandelen</button>
-          <button type="button" class="chip" data-bpm="150" data-i18n="preset.jog">Joggen</button>
-          <button type="button" class="chip" data-bpm="170" data-i18n="preset.run">Lopen</button>
-          <button type="button" class="chip" data-bpm="185" data-i18n="preset.sprint">Sprint</button>
-          <button type="button" class="chip" data-bpm="95" data-i18n="preset.cool">Cooldown</button>
+          <p class="fit" id="fit" role="status" aria-live="polite"></p>
         </div>
 
         <div class="filters" id="filters">
-          <div class="grid one">
-            <label><span><span data-i18n="genre.label">Genre</span> <span class="opt">(<span data-i18n="genre.opt">optioneel</span>)</span></span>
-              <input id="genre" type="text" list="genres" maxlength="60" data-i18n-placeholder="genre.placeholder" placeholder="pop, rock -metal" autocomplete="off">
-              <datalist id="genres">
-                <option value="pop"><option value="rock"><option value="dance"><option value="electronic">
-                <option value="house"><option value="techno"><option value="hip hop"><option value="r&b">
-                <option value="soul"><option value="funk"><option value="disco"><option value="jazz">
-                <option value="reggae"><option value="latin"><option value="indie"><option value="metal">
-                <option value="country"><option value="punk"><option value="folk"><option value="blues">
-              </datalist>
-              <small class="muted" data-i18n="genre.hint"></small>
+          <div class="genre-block">
+            <span class="lbl"><span data-i18n="genre.label">Genre</span> <span class="opt">(<span data-i18n="genre.opt">optioneel</span>)</span></span>
+            <div class="chips genres" id="genre-chips" role="group" data-i18n-aria="genre.label" aria-label="Genre"></div>
+            <small class="muted" data-i18n="genre.hint"></small>
+            <label><span data-i18n="genre.other">Ander genre typen</span>
+              <input id="genre" type="text" maxlength="60" data-i18n-placeholder="genre.placeholder" placeholder="pop, rock -metal" autocomplete="off">
             </label>
           </div>
           <div class="years">
@@ -73,16 +64,19 @@
         <p class="note" data-i18n="note.dataset"></p>
       </form>
       <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card step" id="step2" aria-labelledby="h-step2">
+      <h2 id="h-step2" class="step-title"><span class="num" aria-hidden="true">2</span><span data-i18n="step2.title">Stel je playlist samen</span></h2>
+      <p class="step-sub muted" data-i18n="step2.sub"></p>
       <div id="results-head" hidden>
-        <button type="button" id="add-top" class="ghost" data-i18n="results.add25">Voeg de eerste 25 toe</button>
-        <button type="button" id="add-all" class="ghost" data-i18n="results.addAll">Voeg alle nummers toe</button>
+        <button type="button" id="add-top" class="good" data-i18n="results.add25">Voeg de eerste 25 toe</button>
+        <button type="button" id="add-all" class="good" data-i18n="results.addAll">Voeg alle nummers toe</button>
         <button type="button" id="more-btn" class="ghost" hidden data-i18n="results.more">Meer tonen</button>
       </div>
       <ul id="results" class="list"></ul>
-    </section>
 
-    <section class="card" aria-labelledby="h-list">
-      <h2 id="h-list" data-i18n="pl.title">Jouw playlist</h2>
+      <h3 id="h-list" class="sub-title" data-i18n="pl.title">Jouw playlist</h3>
       <div class="grid one">
         <label><span data-i18n="sort.label">Sorteren</span>
           <select id="sort">
@@ -99,11 +93,17 @@
       <p id="pl-summary" class="muted"></p>
       <ol id="pl-list" class="list"></ol>
       <p class="muted small" data-i18n="pl.dragHint"></p>
+      <div class="actions">
+        <button type="button" id="clear-btn" class="ghost danger" data-i18n="clear">Lijst leegmaken</button>
+      </div>
+    </section>
 
+    <section class="card step" id="step3" aria-labelledby="h-step3">
+      <h2 id="h-step3" class="step-title"><span class="num" aria-hidden="true">3</span><span data-i18n="step3.title">Kopieer naar Spotify of CSV</span></h2>
+      <p class="step-sub muted" data-i18n="step3.sub"></p>
       <div class="actions">
         <button type="button" id="copy-btn" class="primary" data-i18n="copy">Kopieer Spotify-links</button>
         <button type="button" id="csv-btn" class="ghost" data-i18n="csv">Download als CSV</button>
-        <button type="button" id="clear-btn" class="ghost danger" data-i18n="clear">Lijst leegmaken</button>
       </div>
       <div id="export-result" role="status" aria-live="polite"></div>
       <p class="muted small" data-i18n="csv.hint"></p>
