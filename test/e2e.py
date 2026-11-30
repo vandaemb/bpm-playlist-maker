@@ -207,7 +207,7 @@ with sync_playwright() as p:
     pg.evaluate("window.scrollTo(0, 0)")
     pg.click("#add-all")
     wait_until(lambda: pg.evaluate("(() => { const r = document.getElementById('copy-btn').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()"))
-    assert pg.evaluate("getComputedStyle(document.getElementById('add-all')).backgroundColor") == "rgb(36, 138, 61)"
+    assert pg.evaluate("getComputedStyle(document.getElementById('add-all')).backgroundColor") == "rgb(22, 138, 74)"
     # staat van de stappen: 1 en 2 klaar, 3 aan de beurt en bruikbaar; bij leeg lijstje staat 3 uit
     assert [pg.get_attribute(f"#step{i}", "data-state") for i in (1, 2, 3)] == ["done", "done", "current"]
     assert pg.is_enabled("#copy-btn") and pg.is_enabled("#csv-btn")
