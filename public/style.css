@@ -262,10 +262,10 @@ button.danger { color: var(--bad); }
 .pill { background: #ffdd00; }
 input[type="text"], input[type="search"], select { border-radius: 14px; }
 
-/* ---- sportiever: weide met joggers achter een donkere laag ---- */
+/* ---- sportiever: loopster op een bospad achter een donkere laag ---- */
 html { background: #070b14; }
 body { background: transparent; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(5, 8, 15, 0.58), rgba(5, 8, 15, 0.8)), url("bg.svg") center bottom / cover no-repeat; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(5, 8, 15, 0.7), rgba(5, 8, 15, 0.86)), url("bg.jpg") 68% center / cover no-repeat; }
 .bar, .hero, .demo h2, .faq h2, footer, .coffee { color: #f3f6fa; }
 .hero p, footer, .coffee p { color: #c3ccd9; }
 .hero p { color: #d3dae5; }
@@ -298,3 +298,5 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .step-empty { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
 @media (max-width: 560px) { .step-title { margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; } .stepper { margin: 0 -20px; } }
 @media (min-width: 800px) { .stepper { margin: 0; border-radius: 20px; top: 8px; } }
+
+footer .credit { margin-top: 6px; }
