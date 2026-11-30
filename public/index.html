@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FF5A1F">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b2a30">
   <title>BPM Playlist</title>
   <meta name="description" content="BPM playlist generator for jogging and workouts. Choose a tempo, get a Spotify playlist.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -45,18 +45,18 @@
             <input id="bpm-lo" type="range" min="40" max="220" step="1" value="145" data-i18n-aria="bpm.lo" aria-label="min BPM">
             <input id="bpm-hi" type="range" min="40" max="220" step="1" value="155" data-i18n-aria="bpm.hi" aria-label="max BPM">
           </div>
-          <p class="hint" data-i18n="bpm.hint"></p>
           <p class="fit" id="fit" role="status" aria-live="polite"></p>
         </div>
 
-        <div class="filters" id="filters">
+        <div class="filters">
           <div class="genre-block">
             <span class="lbl"><span data-i18n="genre.label">Genre</span> <span class="opt">(<span data-i18n="genre.opt">optioneel</span>)</span></span>
             <div class="chips genres" id="genre-chips" role="group" data-i18n-aria="genre.label" aria-label="Genre"></div>
             <small class="muted" data-i18n="genre.hint"></small>
-            <label><span data-i18n="genre.other">Ander genre typen</span>
-              <input id="genre" type="text" maxlength="60" data-i18n-placeholder="genre.placeholder" placeholder="pop, rock -metal" autocomplete="off">
-            </label>
+            <details id="filters" class="more">
+              <summary data-i18n="genre.other">Ander genre typen</summary>
+              <input id="genre" type="text" maxlength="60" data-i18n-placeholder="genre.placeholder" placeholder="pop, rock -metal" autocomplete="off" data-i18n-aria="genre.other" aria-label="Genre">
+            </details>
           </div>
           <div class="years">
             <span class="lbl"><span data-i18n="years.label">Uitgebracht tussen</span> <strong id="year-label"></strong></span>
@@ -106,7 +106,7 @@
     </section>
 
     <section class="card step" id="step3" aria-labelledby="h-step3">
-      <h2 id="h-step3" class="step-title"><span class="num" aria-hidden="true">3</span><span data-i18n="step3.title">Kopieer naar Spotify of CSV</span></h2>
+      <h2 id="h-step3" class="step-title"><span class="num" aria-hidden="true">3</span><span data-i18n="step3.title">Naar Spotify of CSV</span></h2>
       <p class="step-sub muted" data-i18n="step3.sub"></p>
       <p id="step3-empty" class="step-empty" data-i18n="step3.empty"></p>
       <div class="actions">

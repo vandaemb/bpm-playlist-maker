@@ -202,7 +202,7 @@ function renderResults() {
         cover(c.image),
         h("div", { class: "meta" }, h("strong", {}, c.title), h("span", {}, c.year ? `${c.artist} · ${c.year}` : c.artist)),
         h("div", { class: "bpm" }, `${c.bpm}`),
-        h("button", { type: "button", class: "ghost", disabled: inList, onclick: () => addCandidate(c) }, inList ? t("results.added") : t("results.add")),
+        h("button", { type: "button", class: "add", disabled: inList, title: inList ? t("results.added") : t("results.add"), "aria-label": `${inList ? t("results.added") : t("results.add")}: ${c.title}`, onclick: () => addCandidate(c) }, inList ? "\u2713" : "+"),
       );
     }),
   );
