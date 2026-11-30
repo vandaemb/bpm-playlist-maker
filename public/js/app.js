@@ -346,6 +346,7 @@ function setupTempo() {
     $("dual").style.setProperty("--lo", `${((a - min) / (max - min)) * 100}%`);
     $("dual").style.setProperty("--hi", `${((b - min) / (max - min)) * 100}%`);
     $("bpm-label").textContent = a === b ? `${a}` : `${a} – ${b}`;
+    $("bib").style.setProperty("--beat", `${(60 / Math.max(40, (a + b) / 2)).toFixed(3)}s`);
     $("fit").textContent = t("fit", { activity: t(`preset.${activityFor((a + b) / 2)}`) });
     // het handvat dat het laatst bewogen is, komt bovenaan zodat beide bereikbaar blijven
     if (moved === "lo") { lo.style.zIndex = "2"; hi.style.zIndex = "1"; }

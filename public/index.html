@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FF5A1F">
   <title>BPM Playlist</title>
   <meta name="description" content="BPM playlist generator for jogging and workouts. Choose a tempo, get a Spotify playlist.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -32,7 +33,7 @@
       <p class="step-sub muted" data-i18n="step1.sub"></p>
       <form id="search-form" novalidate>
         <div class="tempo">
-          <div class="bpm-big"><span id="bpm-label">145 – 155</span><small data-i18n="bpm.label">Tempo (BPM)</small></div>
+          <div class="bib" id="bib"><span class="bib-top" data-i18n="bpm.label">Tempo (BPM)</span><span class="bib-num" id="bpm-label">145 – 155</span><i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><i class="pin d"></i></div>
           <div class="dual" id="dual">
             <div class="track"></div>
             <input id="bpm-lo" type="range" min="40" max="220" step="1" value="145" data-i18n-aria="bpm.lo" aria-label="min BPM">
