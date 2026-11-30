@@ -112,17 +112,16 @@ with sync_playwright() as p:
     excl = search(pg, genre="hip hop -rap", tol="5") and int(pg.inner_text("#status").split()[0])
     assert excl < only_rap, (excl, only_rap)
 
-    # taal wisselen: meteen, zonder pagina te herladen
-    pg.evaluate("window.__alive = 1")
+    # taal wisselen: elke taal heeft een eigen webadres
     pg.click('[data-lang="en"]')
-    assert pg.inner_text("h1") == "Run to the beat."
-    assert "tracks found" in pg.inner_text("#status"), pg.inner_text("#status")
-    assert pg.evaluate("window.__alive") == 1 and pg.evaluate("document.documentElement.lang") == "en"
+    wait_until(lambda: pg.url.endswith("/en/"))
+    assert pg.inner_text("h1") == "Run to the beat." and pg.evaluate("document.documentElement.lang") == "en"
     pg.click('[data-lang="fr"]')
+    wait_until(lambda: pg.url.endswith("/fr/"))
     assert pg.inner_text("h1") == "Cours au rythme."
     pg.click('[data-lang="nl"]')
+    wait_until(lambda: pg.url.endswith(":8799/"))
     assert pg.inner_text("h1") == "Loop op het ritme."
-    assert "nummers gevonden" in pg.inner_text("#status")
 
     # meer tonen
     search(pg, genre="", tol="5")
@@ -178,9 +177,11 @@ with sync_playwright() as p:
         return pg.inner_text("#fit")
     assert "Wandelen" in setb(105, 115) and "Joggen" in setb(147, 153) and "Lopen" in setb(167, 173) and "Sprint" in setb(182, 188) and "Cooldown" in setb(90, 98)
     pg.click("[data-lang=en]")
-    assert "Sprint" in pg.inner_text("#fit") or "Cooldown" in pg.inner_text("#fit")
-    assert "suits best" in pg.inner_text("#fit")
+    wait_until(lambda: pg.url.endswith("/en/"))
+    wait_until(lambda: "suits best" in pg.inner_text("#fit"))
     pg.click("[data-lang=nl]")
+    wait_until(lambda: pg.url.endswith(":8799/"))
+    pg.wait_for_selector("#genre-chips [data-g='hip hop']")
     setb(98, 102)
     pg.click("#genre-chips [data-g='hip hop']")
     assert pg.get_attribute("#genre-chips [data-g='hip hop']", "data-state") == "inc"
@@ -190,6 +191,7 @@ with sync_playwright() as p:
     assert pg.get_attribute("#genre-chips [data-g='hip hop']", "data-state") == ""
     # chips voeren echt het filter: pop opnemen, rock uitsluiten
     setb(118, 122)
+    pg.evaluate("document.getElementById('filters').open = true")
     pg.fill("#genre", "")
     pg.click("#genre-chips [data-g='pop']")
     pg.click("#search-btn")
@@ -215,6 +217,24 @@ with sync_playwright() as p:
     pg.click("#clear-btn")
     assert pg.is_disabled("#copy-btn") and pg.is_disabled("#csv-btn") and pg.is_visible("#step3-empty")
     assert pg.get_attribute("#step2", "data-state") == "current" and pg.get_attribute("#step3", "data-state") == "todo"
+
+    # gidsen: rekenmachine voor hartslagzones (Tanaka: 208 - 0,7 x 40 = 180) en tempopagina met ?bpm=
+    pg.goto("http://127.0.0.1:8799/gids/hartslagzones/")
+    assert pg.inner_text("h1").startswith("Hartslagzones")
+    pg.fill("#hr-age", "40")
+    assert "180" in pg.inner_text("#hr-result")
+    assert pg.inner_text("tr[data-zone='2'] .hr-range").startswith("108–126")
+    pg.fill("#hr-max", "190")
+    assert "190" in pg.inner_text("#hr-result") and pg.inner_text("tr[data-zone='5'] .hr-range").startswith("171–190")
+    pg.goto("http://127.0.0.1:8799/en/guides/running-cadence/")
+    pg.click("text=find songs around 150 BPM")
+    wait_until(lambda: "/en/" in pg.url and "bpm=150" in pg.url)
+    assert pg.inner_text("#bpm-label").replace("\u2013", "-").replace("\u00a0", "").replace("\u202f", "").replace(" ", "") == "147-153"
+    pg.goto("http://127.0.0.1:8799/playlist/170-bpm/")
+    assert pg.locator("table.tracks tbody tr").count() == 25
+    pg.click(".cta a.btn-link")
+    wait_until(lambda: "bpm=170" in pg.url)
+    assert "167" in pg.inner_text("#bpm-label")
     b.close()
 print("page errors:", errors)
 print("csp:", csp)

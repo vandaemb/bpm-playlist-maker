@@ -5,27 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0b2a30">
-  <title>BPM Playlist</title>
-  <meta name="description" content="BPM playlist generator for jogging and workouts. Choose a tempo, get a Spotify playlist.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="js/app.js"></script>
+  <title>BPM Playlist: zoek nummers op tempo voor joggen en wandelen</title>
+  <meta name="description" content="Kies je tempo in BPM, een genre en een periode en vind nummers op jouw ritme uit ruim 150.000 titels. Gratis, zonder account. Kopieer de links naar Spotify.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://bpm-playlist-maker.pages.dev/">
+  <link rel="alternate" hreflang="nl" href="https://bpm-playlist-maker.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://bpm-playlist-maker.pages.dev/en/">
+  <link rel="alternate" hreflang="fr" href="https://bpm-playlist-maker.pages.dev/fr/">
+  <link rel="alternate" hreflang="de" href="https://bpm-playlist-maker.pages.dev/de/">
+  <link rel="alternate" hreflang="x-default" href="https://bpm-playlist-maker.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BPM Playlist">
+  <meta property="og:title" content="BPM Playlist: zoek nummers op tempo voor joggen en wandelen">
+  <meta property="og:description" content="Kies je tempo in BPM, een genre en een periode en vind nummers op jouw ritme uit ruim 150.000 titels. Gratis, zonder account. Kopieer de links naar Spotify.">
+  <meta property="og:url" content="https://bpm-playlist-maker.pages.dev/">
+  <meta property="og:locale" content="nl_BE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_BE">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:image" content="https://bpm-playlist-maker.pages.dev/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BPM Playlist: loop op het ritme">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BPM Playlist: zoek nummers op tempo voor joggen en wandelen">
+  <meta name="twitter:description" content="Kies je tempo in BPM, een genre en een periode en vind nummers op jouw ritme uit ruim 150.000 titels. Gratis, zonder account. Kopieer de links naar Spotify.">
+  <meta name="twitter:image" content="https://bpm-playlist-maker.pages.dev/og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BPM Playlist","url":"https://bpm-playlist-maker.pages.dev/","description":"Kies je tempo in BPM, een genre en een periode en vind nummers op jouw ritme uit ruim 150.000 titels. Gratis, zonder account. Kopieer de links naar Spotify.","inLanguage":"nl","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://bpm-playlist-maker.pages.dev/og.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"nl","mainEntity":[{"@type":"Question","name":"Hoe werkt het?","acceptedAnswer":{"@type":"Answer","text":"Sleep de twee handvatten naar het tempobereik dat je wilt (de regel eronder zegt bij welke activiteit het past), kies eventueel genres en een periode, en klik op Zoek nummers. Voeg toe wat je wilt: de populairste nummers staan bovenaan. Kopieer daarna de Spotify-links of download een CSV."}},{"@type":"Question","name":"Hoe gebruik ik operators in het genreveld?","acceptedAnswer":{"@type":"Answer","text":"In het genreveld kun je meerdere genres combineren: pop, rock → pop of rock (scheid met een komma, | of het woord or) dance pop → beide woorden moeten in dezelfde genre-tag staan pop -rap → pop, maar geen rap (ook: pop not rap) belgian, dutch → bv. nummers van artiesten met een Belgische of Nederlandse tag Er is geen echt landveld: landnamen zoals belgian, dutch, german of french werken alleen als de artiest zo getagd is. Laat het veld leeg om alles te zien."}},{"@type":"Question","name":"Hoe zet ik mijn playlist in Spotify?","acceptedAnswer":{"@type":"Answer","text":"Klik bij Jouw playlist op Kopieer Spotify-links. Open de Spotify-app op je computer en maak een nieuwe afspeellijst. Klik met je muis vlak onder de knop Add tracks in de lege lijst, zodat de lijst actief is, en plak dan pas met Ctrl+V (Windows) of ⌘+V (Mac). De nummers verschijnen. Zie ook het filmpje hierboven. Lukt dat niet (bv. op je telefoon of in Spotify in de browser)? Download dan de CSV, open het bestand en klik de Spotify-links een voor een aan: kies in Spotify de drie puntjes, dan Toevoegen aan afspeellijst."}},{"@type":"Question","name":"Wat zit er in het CSV-bestand?","acceptedAnswer":{"@type":"Answer","text":"Het CSV-bestand bevat per nummer titel, artiest, BPM en een Spotify-link. Je kunt het openen in Excel, Numbers of Google Sheets."}},{"@type":"Question","name":"Kan ik de playlist ook in Apple Music of een andere dienst zetten?","acceptedAnswer":{"@type":"Answer","text":"Niet rechtstreeks. Diensten zoals TuneMyMusic of Soundiiz kunnen nummerlijsten tussen streamingdiensten overzetten. Zoek zelf op hoe je daar een lijst importeert; check wel of ze jouw CSV of Spotify-links accepteren, want dat verschilt per dienst."}},{"@type":"Question","name":"Hoe betrouwbaar is de lijst?","acceptedAnswer":{"@type":"Answer","text":"De lijst is een momentopname tot en met 2024: nieuwere nummers ontbreken. Tempo's zijn schattingen van Spotify en kloppen soms niet (dubbel of half). Het jaar is het jaar van het album. Nummers zonder artiestnaam in de bron zijn weggelaten, dus niet elk nummer komt voor. Een deel van de nummers heeft geen jaartal; die verschijnen alleen als het jaarbereik volledig open staat."}}]}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/app.js"></script>
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="./"><img src="logo.svg" alt="" width="28" height="28"><span data-i18n="app.name">BPM Playlist</span></a>
-    <nav class="langs" aria-label="Language">
-      <button type="button" data-lang="nl">NL</button>
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="fr">FR</button>
-      <button type="button" data-lang="de">DE</button>
-    </nav>
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28"><span data-i18n="app.name">BPM Playlist</span></a>
+    <nav class="langs" aria-label="Language"><a href="/" hreflang="nl" lang="nl" data-lang="nl" aria-current="true">NL</a><a href="/en/" hreflang="en" lang="en" data-lang="en" aria-current="false">EN</a><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" aria-current="false">FR</a><a href="/de/" hreflang="de" lang="de" data-lang="de" aria-current="false">DE</a></nav>
   </header>
 
   <main>
     <section class="hero">
       <h1 data-i18n="hero.title">Loop op het ritme.</h1>
-      <p data-i18n="hero.sub"></p>
+      <p data-i18n="hero.sub">Kies je tempo en krijg een playlist voor joggen, wandelen of sporten.</p>
     </section>
 
     <nav class="stepper" id="stepper" data-i18n-aria="stepper.aria" aria-label="Stappen">
@@ -36,14 +58,14 @@
 
     <section class="card step" id="step1" aria-labelledby="h-step1">
       <h2 id="h-step1" class="step-title"><span class="num" aria-hidden="true">1</span><span data-i18n="step1.title">Kies je tempo en genre</span></h2>
-      <p class="step-sub muted" data-i18n="step1.sub"></p>
+      <p class="step-sub muted" data-i18n="step1.sub">Sleep de handvatten en kies eventueel een genre en een periode.</p>
       <form id="search-form" novalidate>
         <div class="tempo">
           <div class="bib" id="bib"><span class="bib-top" data-i18n="bpm.label">Tempo (BPM)</span><span class="bib-num" id="bpm-label">145 – 155</span><i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><i class="pin d"></i></div>
           <div class="dual" id="dual">
             <div class="track"></div>
-            <input id="bpm-lo" type="range" min="40" max="220" step="1" value="145" data-i18n-aria="bpm.lo" aria-label="min BPM">
-            <input id="bpm-hi" type="range" min="40" max="220" step="1" value="155" data-i18n-aria="bpm.hi" aria-label="max BPM">
+            <input id="bpm-lo" type="range" min="40" max="220" step="1" value="145" data-i18n-aria="bpm.lo" aria-label="Minimum BPM">
+            <input id="bpm-hi" type="range" min="40" max="220" step="1" value="155" data-i18n-aria="bpm.hi" aria-label="Maximum BPM">
           </div>
           <p class="fit" id="fit" role="status" aria-live="polite"></p>
         </div>
@@ -52,10 +74,10 @@
           <div class="genre-block">
             <span class="lbl"><span data-i18n="genre.label">Genre</span> <span class="opt">(<span data-i18n="genre.opt">optioneel</span>)</span></span>
             <div class="chips genres" id="genre-chips" role="group" data-i18n-aria="genre.label" aria-label="Genre"></div>
-            <small class="muted" data-i18n="genre.hint"></small>
+            <small class="muted" data-i18n="genre.hint">Tik op een genre om het te kiezen, tik nog eens om het uit te sluiten.</small>
             <details id="filters" class="more">
               <summary data-i18n="genre.other">Ander genre typen</summary>
-              <input id="genre" type="text" maxlength="60" data-i18n-placeholder="genre.placeholder" placeholder="pop, rock -metal" autocomplete="off" data-i18n-aria="genre.other" aria-label="Genre">
+              <input id="genre" type="text" maxlength="60" data-i18n-placeholder="genre.placeholder" placeholder="bv. pop, rock -metal" autocomplete="off" data-i18n-aria="genre.other" aria-label="Ander genre typen">
             </details>
           </div>
           <div class="years">
@@ -68,14 +90,14 @@
         </div>
 
         <button type="submit" id="search-btn" class="primary big" data-i18n="search">Zoek nummers</button>
-        <p class="note" data-i18n="note.dataset"></p>
+        <p class="note" data-i18n="note.dataset">De lijst bevat nummers tot en met 2024. Nieuwere nummers zitten er niet in.</p>
       </form>
       <p id="status" role="status" aria-live="polite"></p>
     </section>
 
     <section class="card step" id="step2" aria-labelledby="h-step2">
       <h2 id="h-step2" class="step-title"><span class="num" aria-hidden="true">2</span><span data-i18n="step2.title">Stel je playlist samen</span></h2>
-      <p class="step-sub muted" data-i18n="step2.sub"></p>
+      <p class="step-sub muted" data-i18n="step2.sub">Voeg nummers toe uit de resultaten, sorteer ze of sleep ze in de gewenste volgorde.</p>
       <div id="results-head" hidden>
         <button type="button" id="add-top" class="good" data-i18n="results.add25">Voeg de eerste 25 toe</button>
         <button type="button" id="add-all" class="good" data-i18n="results.addAll">Voeg alle nummers toe</button>
@@ -87,19 +109,19 @@
       <div class="grid one">
         <label><span data-i18n="sort.label">Sorteren</span>
           <select id="sort">
-            <option value="" data-i18n="sort.placeholder"></option>
-            <option value="bpm-asc" data-i18n="sort.bpmAsc"></option>
-            <option value="bpm-desc" data-i18n="sort.bpmDesc"></option>
-            <option value="title" data-i18n="sort.title"></option>
-            <option value="title-desc" data-i18n="sort.titleDesc"></option>
-            <option value="artist" data-i18n="sort.artist"></option>
-            <option value="shuffle" data-i18n="sort.shuffle"></option>
+            <option value="" data-i18n="sort.placeholder">Kies een volgorde…</option>
+            <option value="bpm-asc" data-i18n="sort.bpmAsc">BPM laag → hoog</option>
+            <option value="bpm-desc" data-i18n="sort.bpmDesc">BPM hoog → laag</option>
+            <option value="title" data-i18n="sort.title">Titel A → Z</option>
+            <option value="title-desc" data-i18n="sort.titleDesc">Titel Z → A</option>
+            <option value="artist" data-i18n="sort.artist">Artiest A → Z</option>
+            <option value="shuffle" data-i18n="sort.shuffle">Willekeurig</option>
           </select>
         </label>
       </div>
       <p id="pl-summary" class="muted"></p>
       <ol id="pl-list" class="list"></ol>
-      <p class="muted small" data-i18n="pl.dragHint"></p>
+      <p class="muted small" data-i18n="pl.dragHint">Sleep een nummer om de volgorde te wijzigen, of gebruik de pijltjes.</p>
       <div class="actions">
         <button type="button" id="clear-btn" class="ghost danger" data-i18n="clear">Lijst leegmaken</button>
       </div>
@@ -107,56 +129,66 @@
 
     <section class="card step" id="step3" aria-labelledby="h-step3">
       <h2 id="h-step3" class="step-title"><span class="num" aria-hidden="true">3</span><span data-i18n="step3.title">Naar Spotify of CSV</span></h2>
-      <p class="step-sub muted" data-i18n="step3.sub"></p>
-      <p id="step3-empty" class="step-empty" data-i18n="step3.empty"></p>
+      <p class="step-sub muted" data-i18n="step3.sub">Kopieer de links voor Spotify of download een CSV-bestand.</p>
+      <p id="step3-empty" class="step-empty" data-i18n="step3.empty">Voeg eerst nummers toe in stap 2.</p>
       <div class="actions">
         <button type="button" id="copy-btn" class="primary" data-i18n="copy">Kopieer Spotify-links</button>
         <button type="button" id="csv-btn" class="ghost" data-i18n="csv">Download als CSV</button>
       </div>
       <div id="export-result" role="status" aria-live="polite"></div>
-      <p class="muted small" data-i18n="csv.hint"></p>
+      <p class="muted small" data-i18n="csv.hint">Tip: klik op Kopieer Spotify-links en plak ze in een afspeellijst in de Spotify-app op je computer. Zie de uitleg onderaan.</p>
     </section>
 
     <section class="demo" aria-labelledby="h-demo">
-      <h2 id="h-demo" data-i18n="demo.title">CSV in Spotify zetten</h2>
-      <div class="screen" role="img" data-i18n-aria="demo.aria" aria-label="Animation">
-        <div class="scene"><div class="mock"><div class="btn-mock big">Kopieer Spotify-links</div><div class="line dim">&#10003; 25</div></div><p data-i18n="demo.s1"></p></div>
-        <div class="scene"><div class="mock"><div class="line">&#9835; Spotify (desktop)</div><div class="line dim">Library &nbsp; <span class="link">+</span></div></div><p data-i18n="demo.s2"></p></div>
-        <div class="scene"><div class="mock"><div class="line dim">Library &nbsp; <span class="link">+</span></div><div class="menu">Playlist</div></div><p data-i18n="demo.s3"></p></div>
-        <div class="scene"><div class="mock"><div class="line pick">Playlist #1</div><div class="btn-mock">Add tracks</div><div class="line dim empty">&#8593;</div></div><p data-i18n="demo.s4"></p></div>
-        <div class="scene"><div class="mock"><div class="keys"><kbd>Ctrl</kbd> + <kbd>V</kbd></div><div class="keys"><kbd>&#8984;</kbd> + <kbd>V</kbd></div></div><p data-i18n="demo.s5"></p></div>
-        <div class="scene"><div class="mock"><div class="line">1. Track &middot; Artist</div><div class="line">2. Track &middot; Artist</div><div class="line">3. Track &middot; Artist</div></div><p data-i18n="demo.s6"></p></div>
+      <h2 id="h-demo" data-i18n="demo.title">Zo zet je de playlist in Spotify</h2>
+      <div class="screen" role="img" data-i18n-aria="demo.aria" aria-label="Animatie in zes stappen: links kopiëren, Spotify-app op de computer openen, nieuwe afspeellijst maken, in de lijst klikken, plakken, nummers verschijnen.">
+        <div class="scene"><div class="mock"><div class="btn-mock big">Kopieer Spotify-links</div><div class="line dim">&#10003; 25</div></div><p data-i18n="demo.s1">1. Klik op deze site op Kopieer Spotify-links.</p></div>
+        <div class="scene"><div class="mock"><div class="line">&#9835; Spotify (desktop)</div><div class="line dim">Library &nbsp; <span class="link">+</span></div></div><p data-i18n="demo.s2">2. Open de Spotify-app op je computer (niet op je telefoon).</p></div>
+        <div class="scene"><div class="mock"><div class="line dim">Library &nbsp; <span class="link">+</span></div><div class="menu">Playlist</div></div><p data-i18n="demo.s3">3. Klik op + naast Je bibliotheek en kies Afspeellijst.</p></div>
+        <div class="scene"><div class="mock"><div class="line pick">Playlist #1</div><div class="btn-mock">Add tracks</div><div class="line dim empty">&#8593;</div></div><p data-i18n="demo.s4">4. Klik met je muis vlak onder de knop Add tracks (in de lege lijst). Zo weet Spotify dat de lijst actief is.</p></div>
+        <div class="scene"><div class="mock"><div class="keys"><kbd>Ctrl</kbd> + <kbd>V</kbd></div><div class="keys"><kbd>&#8984;</kbd> + <kbd>V</kbd></div></div><p data-i18n="demo.s5">5. Plak: druk op Ctrl en V (Windows) of ⌘ en V (Mac).</p></div>
+        <div class="scene"><div class="mock"><div class="line">1. Track &middot; Artist</div><div class="line">2. Track &middot; Artist</div><div class="line">3. Track &middot; Artist</div></div><p data-i18n="demo.s6">6. Alle nummers verschijnen. Geef de lijst een naam. Klaar!</p></div>
+      </div>
+    </section>
+
+    <section class="card explore" aria-labelledby="h-explore">
+      <h2 id="h-explore">Meer over tempo, cadans en muziek</h2>
+      <p class="muted">Korte gidsen en nummerlijsten per tempo.</p>
+      <div class="explore-grid">
+        <div><h3>Gidsen</h3><ul><li><a href="/gids/loopcadans/">Loopcadans: hoeveel stappen per minuut past bij jou?</a></li><li><a href="/gids/hartslagzones/">Hartslagzones berekenen: zo gebruik je ze bij het lopen</a></li><li><a href="/gids/muziek-en-prestaties/">Muziek en prestaties: wat doet het tempo met je training?</a></li></ul></div>
+        <div><h3>Playlists per tempo</h3><ul><li><a href="/playlist/110-bpm/"><strong>110 BPM</strong> <span>stevig wandelen en cooldown</span></a></li><li><a href="/playlist/130-bpm/"><strong>130 BPM</strong> <span>power walking en een zeer rustige warming-up</span></a></li><li><a href="/playlist/150-bpm/"><strong>150 BPM</strong> <span>rustig joggen</span></a></li><li><a href="/playlist/160-bpm/"><strong>160 BPM</strong> <span>gemiddeld joggen</span></a></li><li><a href="/playlist/170-bpm/"><strong>170 BPM</strong> <span>een stevige duurloop</span></a></li><li><a href="/playlist/180-bpm/"><strong>180 BPM</strong> <span>snel lopen en tempotraining</span></a></li></ul></div>
       </div>
     </section>
 
     <section class="faq" aria-labelledby="h-faq">
       <h2 id="h-faq" data-i18n="faq.title">Veelgestelde vragen</h2>
-      <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
-      <details id="faq-operators"><summary data-i18n="faq.q2"></summary>
-        <p data-i18n="faq.a2"></p>
+      <details><summary data-i18n="faq.q1">Hoe werkt het?</summary><p data-i18n="faq.a1">Sleep de twee handvatten naar het tempobereik dat je wilt (de regel eronder zegt bij welke activiteit het past), kies eventueel genres en een periode, en klik op Zoek nummers. Voeg toe wat je wilt: de populairste nummers staan bovenaan. Kopieer daarna de Spotify-links of download een CSV.</p></details>
+      <details id="faq-operators"><summary data-i18n="faq.q2">Hoe gebruik ik operators in het genreveld?</summary>
+        <p data-i18n="faq.a2">In het genreveld kun je meerdere genres combineren:</p>
         <ul class="ops">
-          <li data-i18n="faq.op1"></li>
-          <li data-i18n="faq.op2"></li>
-          <li data-i18n="faq.op3"></li>
-          <li data-i18n="faq.op4"></li>
+          <li data-i18n="faq.op1">pop, rock → pop of rock (scheid met een komma, | of het woord or)</li>
+          <li data-i18n="faq.op2">dance pop → beide woorden moeten in dezelfde genre-tag staan</li>
+          <li data-i18n="faq.op3">pop -rap → pop, maar geen rap (ook: pop not rap)</li>
+          <li data-i18n="faq.op4">belgian, dutch → bv. nummers van artiesten met een Belgische of Nederlandse tag</li>
         </ul>
-        <p data-i18n="faq.a2b"></p>
+        <p data-i18n="faq.a2b">Er is geen echt landveld: landnamen zoals belgian, dutch, german of french werken alleen als de artiest zo getagd is. Laat het veld leeg om alles te zien.</p>
       </details>
-      <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
-      <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
-      <details><summary data-i18n="faq.q7"></summary><p data-i18n="faq.a7"></p></details>
-      <details><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
+      <details><summary data-i18n="faq.q3">Hoe zet ik mijn playlist in Spotify?</summary><p data-i18n="faq.a3">Klik bij Jouw playlist op Kopieer Spotify-links. Open de Spotify-app op je computer en maak een nieuwe afspeellijst. Klik met je muis vlak onder de knop Add tracks in de lege lijst, zodat de lijst actief is, en plak dan pas met Ctrl+V (Windows) of ⌘+V (Mac). De nummers verschijnen. Zie ook het filmpje hierboven. Lukt dat niet (bv. op je telefoon of in Spotify in de browser)? Download dan de CSV, open het bestand en klik de Spotify-links een voor een aan: kies in Spotify de drie puntjes, dan Toevoegen aan afspeellijst.</p></details>
+      <details><summary data-i18n="faq.q5">Wat zit er in het CSV-bestand?</summary><p data-i18n="faq.a5">Het CSV-bestand bevat per nummer titel, artiest, BPM en een Spotify-link. Je kunt het openen in Excel, Numbers of Google Sheets.</p></details>
+      <details><summary data-i18n="faq.q7">Kan ik de playlist ook in Apple Music of een andere dienst zetten?</summary><p data-i18n="faq.a7">Niet rechtstreeks. Diensten zoals TuneMyMusic of Soundiiz kunnen nummerlijsten tussen streamingdiensten overzetten. Zoek zelf op hoe je daar een lijst importeert; check wel of ze jouw CSV of Spotify-links accepteren, want dat verschilt per dienst.</p></details>
+      <details><summary data-i18n="faq.q6">Hoe betrouwbaar is de lijst?</summary><p data-i18n="faq.a6">De lijst is een momentopname tot en met 2024: nieuwere nummers ontbreken. Tempo's zijn schattingen van Spotify en kloppen soms niet (dubbel of half). Het jaar is het jaar van het album. Nummers zonder artiestnaam in de bron zijn weggelaten, dus niet elk nummer komt voor. Een deel van de nummers heeft geen jaartal; die verschijnen alleen als het jaarbereik volledig open staat.</p></details>
     </section>
     <section class="coffee">
-      <a href="https://buymeacoffee.com/marcvd" target="_blank" rel="noopener" class="bmc-link"><img class="bmc" src="bmc-logo.png" alt="Buy me a coffee" width="196" height="66"></a>
-      <p data-i18n="coffee.text"></p>
-      <a class="pill" href="https://buymeacoffee.com/marcvd" target="_blank" rel="noopener">&#9749; <span data-i18n="coffee.link">Buy me a coffee</span></a>
+      <a href="https://buymeacoffee.com/marcvd" target="_blank" rel="noopener" class="bmc-link"><img class="bmc" src="/bmc-logo.png" alt="Buy me a coffee" width="196" height="66"></a>
+      <p data-i18n="coffee.text">Vind je de site handig? Hij is gratis. Een kleine bijdrage helpt om hem draaiende te houden.</p>
+      <a class="pill" href="https://buymeacoffee.com/marcvd" target="_blank" rel="noopener">&#9749; <span data-i18n="coffee.link">Trakteer me op een koffie</span></a>
     </section>
   </main>
 
   <footer>
-    <p><span data-i18n="footer.pre"></span> <a href="https://zenodo.org/records/11453410" target="_blank" rel="noopener">Almost a million Spotify tracks</a>, <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset</a> <span data-i18n="footer.post"></span></p>
-  <p class="credit"><span data-i18n="footer.photo"></span>: <a href="https://www.pexels.com/nl-nl/foto/vrouw-mevrouw-berg-wandelen-5733614/" target="_blank" rel="noopener">Gregory Costa / Pexels</a></p>
+    <nav class="footnav" aria-label="Meer lezen"><a href="/gids/loopcadans/">Loopcadans</a> · <a href="/gids/hartslagzones/">Hartslagzones berekenen</a> · <a href="/gids/muziek-en-prestaties/">Muziek en prestaties</a> · <a href="/playlist/110-bpm/">110 BPM</a> · <a href="/playlist/130-bpm/">130 BPM</a> · <a href="/playlist/150-bpm/">150 BPM</a> · <a href="/playlist/160-bpm/">160 BPM</a> · <a href="/playlist/170-bpm/">170 BPM</a> · <a href="/playlist/180-bpm/">180 BPM</a></nav>
+    <p><span data-i18n="footer.pre">Nummerlijst met BPM, genre en jaar:</span> <a href="https://zenodo.org/records/11453410" target="_blank" rel="noopener">Almost a million Spotify tracks</a>, <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset</a> <span data-i18n="footer.post">(Zenodo, licentie CC BY 4.0) en Spotify Tracks Dataset (BSD), bewerkt en ingekort voor deze site. Geen accounts, niets van je wordt op een server bewaard.</span></p>
+  <p class="credit"><span data-i18n="footer.photo">Achtergrondfoto</span>: <a href="https://www.pexels.com/nl-nl/foto/vrouw-mevrouw-berg-wandelen-5733614/" target="_blank" rel="noopener">Gregory Costa / Pexels</a></p>
   </footer>
 </body>
 </html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b2a30">
+  <title>Heart rate zones: calculate and use them | BPM Playlist</title>
+  <meta name="description" content="Calculate your heart rate zones from your age, understand zones 1 to 5 and see how music and tempo fit in. With calculator, no account needed.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://bpm-playlist-maker.pages.dev/en/guides/heart-rate-zones/">
+  <link rel="alternate" hreflang="nl" href="https://bpm-playlist-maker.pages.dev/gids/hartslagzones/">
+  <link rel="alternate" hreflang="en" href="https://bpm-playlist-maker.pages.dev/en/guides/heart-rate-zones/">
+  <link rel="alternate" hreflang="fr" href="https://bpm-playlist-maker.pages.dev/fr/guides/zones-de-frequence-cardiaque/">
+  <link rel="alternate" hreflang="de" href="https://bpm-playlist-maker.pages.dev/de/ratgeber/herzfrequenzzonen/">
+  <link rel="alternate" hreflang="x-default" href="https://bpm-playlist-maker.pages.dev/gids/hartslagzones/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BPM Playlist">
+  <meta property="og:title" content="Heart rate zones: calculate and use them | BPM Playlist">
+  <meta property="og:description" content="Calculate your heart rate zones from your age, understand zones 1 to 5 and see how music and tempo fit in. With calculator, no account needed.">
+  <meta property="og:url" content="https://bpm-playlist-maker.pages.dev/en/guides/heart-rate-zones/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="nl_BE">
+  <meta property="og:locale:alternate" content="fr_BE">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:image" content="https://bpm-playlist-maker.pages.dev/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BPM Playlist: run to the rhythm">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Heart rate zones: calculate and use them | BPM Playlist">
+  <meta name="twitter:description" content="Calculate your heart rate zones from your age, understand zones 1 to 5 and see how music and tempo fit in. With calculator, no account needed.">
+  <meta name="twitter:image" content="https://bpm-playlist-maker.pages.dev/og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Heart rate zones: how to calculate and use them when running","description":"Calculate your heart rate zones from your age, understand zones 1 to 5 and see how music and tempo fit in. With calculator, no account needed.","inLanguage":"en","datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://bpm-playlist-maker.pages.dev/en/guides/heart-rate-zones/","image":"https://bpm-playlist-maker.pages.dev/og.jpg","author":{"@type":"Organization","name":"BPM Playlist","url":"https://bpm-playlist-maker.pages.dev/","logo":{"@type":"ImageObject","url":"https://bpm-playlist-maker.pages.dev/apple-touch-icon.png"}},"publisher":{"@type":"Organization","name":"BPM Playlist","url":"https://bpm-playlist-maker.pages.dev/","logo":{"@type":"ImageObject","url":"https://bpm-playlist-maker.pages.dev/apple-touch-icon.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BPM Playlist","item":"https://bpm-playlist-maker.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Heart rate zones: how to calculate and use them when running","item":"https://bpm-playlist-maker.pages.dev/en/guides/heart-rate-zones/"}]}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/zones.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/en/"><img src="/logo.svg" alt="" width="28" height="28"><span>BPM Playlist</span></a>
+    <nav class="langs" aria-label="Language"><a href="/gids/hartslagzones/" hreflang="nl" lang="nl" data-lang="nl" aria-current="false">NL</a><a href="/en/guides/heart-rate-zones/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="/fr/guides/zones-de-frequence-cardiaque/" hreflang="fr" lang="fr" data-lang="fr" aria-current="false">FR</a><a href="/de/ratgeber/herzfrequenzzonen/" hreflang="de" lang="de" data-lang="de" aria-current="false">DE</a></nav>
+  </header>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">BPM Playlist</a> <span aria-hidden="true">›</span> <span aria-current="page">Heart rate zones: how to calculate and use them when running</span></nav>
+    <section class="hero compact"><h1>Heart rate zones: how to calculate and use them when running</h1><p>Heart rate zones split your effort into five levels, from very easy to maximal. They tell you whether you are doing a recovery jog or a hard interval, separately from the tempo of your music.</p></section>
+    <section class="card calc" aria-labelledby="h-calc">
+      <h2 id="h-calc">Calculate your zones</h2>
+      <div class="calc-fields">
+        <label><span>Age (years)</span><input id="hr-age" type="number" inputmode="numeric" min="10" max="99" step="1" autocomplete="off"></label>
+        <label><span>Measured maximum heart rate (optional)</span><input id="hr-max" type="number" inputmode="numeric" min="100" max="230" step="1" autocomplete="off"></label>
+      </div>
+      <p class="muted small">Enter your age. If you have had your maximum heart rate measured, enter that instead: it is more accurate.</p>
+      <p id="hr-result" class="fit" role="status" aria-live="polite" data-tpl="Estimated maximum heart rate: {n} beats per minute" data-unit="bpm" hidden></p>
+      <div class="table-wrap"><table class="zones"><thead><tr><th scope="col">Zone</th><th scope="col">% of max</th><th scope="col">Heart rate</th><th scope="col">Feels like</th><th scope="col">Used for</th></tr></thead><tbody><tr data-zone="1" data-lo="50" data-hi="60"><th scope="row">1</th><td>50–60%</td><td class="hr-range">–</td><td>Very easy</td><td>Warm-up, recovery</td></tr><tr data-zone="2" data-lo="60" data-hi="70"><th scope="row">2</th><td>60–70%</td><td class="hr-range">–</td><td>Comfortable, you can chat easily</td><td>Base fitness, long easy runs</td></tr><tr data-zone="3" data-lo="70" data-hi="80"><th scope="row">3</th><td>70–80%</td><td class="hr-range">–</td><td>Moderate, talking gets harder</td><td>Aerobic fitness</td></tr><tr data-zone="4" data-lo="80" data-hi="90"><th scope="row">4</th><td>80–90%</td><td class="hr-range">–</td><td>Hard, only short sentences</td><td>Tempo training, threshold</td></tr><tr data-zone="5" data-lo="90" data-hi="100"><th scope="row">5</th><td>90–100%</td><td class="hr-range">–</td><td>Maximal, you cannot talk</td><td>Short sprints and intervals</td></tr></tbody></table></div>
+    </section>
+    <article class="card prose">
+      <h2>What are heart rate zones?</h2><p>A heart rate zone is a percentage of your maximum heart rate, the highest number of beats per minute your heart can reach. The most common model has five zones: 50–60%, 60–70%, 70–80%, 80–90% and 90–100%. In scientific research a three-zone model is used often.</p><p>The higher the zone, the harder it feels. In zone 2 you can hold a normal conversation, in zone 5 you cannot.</p>
+      <h2>How do you estimate your maximum heart rate?</h2><p>The best-known formula is 220 minus your age, but that is a rough rule of thumb. The Tanaka formula (208 minus 0.7 times your age) is based on a meta-analysis of 351 studies with 18,712 participants and is considered more accurate, especially over forty.</p><p>It remains an estimate: individual differences of ten beats or more are normal. The most accurate way is an exercise or VO2max test with a professional.</p>
+      <h2>Heart rate and music: two different things</h2><p>Research with young adults found that preferred music tempo stayed within a narrow band of roughly 125 to 140 BPM regardless of exercise intensity. So your music tempo does not have to follow your heart rate.</p><p>Motivational music reduces perceived exertion by about 10% at low to moderate effort; at higher intensities it no longer does. Use your heart rate to steer your effort and your cadence to choose the BPM, see <a href="/en/guides/running-cadence/">the running cadence guide</a> and <a href="/en/guides/music-and-performance/">music and performance</a>. Find songs right away: <a href="/en/?bpm=150">open the tool</a>.</p>
+      <p class="note-box">This is general information, not medical advice. If you have health problems or doubts about your effort level, talk to your doctor.</p>
+      <h2>Sources</h2><ul class="sources"><li><a href="https://www8.garmin.com/manuals-apac/webhelp/fenix9/EN-SG/GUID-B122B5DD-C705-4BCA-A2C0-B4583B1C1259-7079.html" target="_blank" rel="noopener nofollow">Garmin: Heart rate zone calculations</a></li><li><a href="https://health.clevelandclinic.org/exercise-heart-rate-zones-explained" target="_blank" rel="noopener nofollow">Cleveland Clinic: Exercise heart rate zones explained</a></li><li><a href="https://www.topendsports.com/testing/heart-rate-max.htm" target="_blank" rel="noopener nofollow">Top End Sports: Maximum heart rate calculator (Tanaka et al., 2001)</a></li><li><a href="https://research.usq.edu.au/download/02aae170ad151ba68f99104bab56c9730fa4ec4c6ee414d944d5fb0404023014/269400/Karageorghis_Terry_Lane_Bishop_Priest_2011_PV.pdf" target="_blank" rel="noopener nofollow">Karageorghis et al. (2011), Music-tempo preference and exercise intensity</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3737354" target="_blank" rel="noopener nofollow">Karageorghis &amp; Priest (2012), Music in the exercise domain (PMC)</a></li></ul>
+    </article>
+    <section class="card cta" aria-labelledby="h-cta">
+      <h2 id="h-cta">Find songs at your tempo</h2>
+      <p class="muted">Set your tempo with the slider, add tracks and copy them to Spotify. Free, no account.</p>
+      <a class="btn-link" href="/en/">Open the tool</a>
+    </section>
+    <section class="card explore" aria-labelledby="h-rel"><h2 id="h-rel">Keep reading</h2><ul class="rel"><li><a href="/en/guides/running-cadence/">Running cadence: how many steps per minute suit you?</a></li><li><a href="/en/guides/music-and-performance/">Music and performance: what does tempo do for your training?</a></li></ul></section>
+  </main>
+  <footer>
+    <nav class="footnav" aria-label="Read more"><a href="/en/guides/running-cadence/">Running cadence</a> · <a href="/en/guides/heart-rate-zones/">Heart rate zones</a> · <a href="/en/guides/music-and-performance/">Music and performance</a> · <a href="/en/playlist/110-bpm/">110 BPM</a> · <a href="/en/playlist/130-bpm/">130 BPM</a> · <a href="/en/playlist/150-bpm/">150 BPM</a> · <a href="/en/playlist/160-bpm/">160 BPM</a> · <a href="/en/playlist/170-bpm/">170 BPM</a> · <a href="/en/playlist/180-bpm/">180 BPM</a></nav>
+    <p><span>Track list with BPM, genre and year:</span> <a href="https://zenodo.org/records/11453410" target="_blank" rel="noopener">Almost a million Spotify tracks</a>, <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset</a> <span>(Zenodo, CC BY 4.0 licence) and Spotify Tracks Dataset (BSD), edited and shortened for this site. No accounts, nothing about you is stored on a server.</span></p>
+    <p class="credit"><span>Background photo</span>: <a href="https://www.pexels.com/nl-nl/foto/vrouw-mevrouw-berg-wandelen-5733614/" target="_blank" rel="noopener">Gregory Costa / Pexels</a></p>
+  </footer>
+</body>
+</html>

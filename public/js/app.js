@@ -1,5 +1,5 @@
 import * as L from "./logic.js";
-import { t, apply, setLang } from "./i18n.js";
+import { t, apply } from "./i18n.js";
 
 const $ = (id) => document.getElementById(id);
 const DRAFT_KEY = "bpm-playlist-draft-v1";
@@ -332,17 +332,6 @@ function downloadCsv() {
 }
 
 // ---------- opstart ----------
-// Alles wat de taal raakt opnieuw tekenen, zonder de pagina te herladen.
-function rerender() {
-  apply();
-  if (lastStatus) setStatus(lastStatus.key, lastStatus.kind, lastStatus.params);
-  renderExport();
-  renderPlaylist();
-  renderResults();
-  renderGenreChips();
-  drawTempo();
-}
-
 const bpmRange = () => [Number($("bpm-lo").value), Number($("bpm-hi").value)];
 
 // Twee handvatten op één schuif: de gekleurde band is het gekozen tempobereik (dus de marge).
@@ -371,6 +360,11 @@ function setupTempo() {
   lo.addEventListener("input", () => draw("lo"));
   hi.addEventListener("input", () => draw("hi"));
   drawTempo = draw;
+  const wanted = Number(new URLSearchParams(location.search).get("bpm"));
+  if (Number.isFinite(wanted) && wanted >= min && wanted <= max) {
+    lo.value = String(Math.max(min, Math.round(wanted) - 3));
+    hi.value = String(Math.min(max, Math.round(wanted) + 3));
+  }
   draw();
 }
 
@@ -416,7 +410,6 @@ function init() {
   setupYears();
   setupTempo();
   renderGenreChips();
-  for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang) && rerender());
   $("search-form").addEventListener("submit", onSearch);
   $("csv-btn").addEventListener("click", downloadCsv);
   $("copy-btn").addEventListener("click", copyLinks);

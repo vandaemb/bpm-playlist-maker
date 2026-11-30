@@ -171,6 +171,58 @@ await test("filterRows: nummers zonder jaartal (0) alleen bij volledig open jaar
 });
 
 
+// ---------------- SEO: statische pagina's ----------------
+import fs from "node:fs";
+import path from "node:path";
+const PUB = path.resolve("public");
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+const pages = walk(PUB).filter((f) => f.endsWith("index.html"));
+const urlOf = (f) => "/" + path.relative(PUB, path.dirname(f)).split(path.sep).filter(Boolean).join("/") + (path.relative(PUB, path.dirname(f)) ? "/" : "");
+
+await test("seo: elke pagina heeft titel, beschrijving, canonical, hreflang (4 talen + x-default), Open Graph en geldige JSON-LD", () => {
+  assert.equal(pages.length, 40);
+  for (const f of pages) {
+    const h = fs.readFileSync(f, "utf8");
+    const own = urlOf(f);
+    const title = h.match(/<title>([^<]+)<\/title>/)?.[1];
+    const desc = h.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && title.length <= 66, `${own}: titel ontbreekt of is te lang (${title?.length})`);
+    assert.ok(desc && desc.length >= 90 && desc.length <= 175, `${own}: beschrijving ${desc?.length}`);
+    assert.ok(h.includes(`<link rel="canonical" href="https://bpm-playlist-maker.pages.dev${own}">`), `${own}: canonical`);
+    assert.equal((h.match(/rel="alternate" hreflang="/g) || []).length, 5, `${own}: hreflang`);
+    assert.ok(h.includes('property="og:image"') && h.includes('name="twitter:card"'), `${own}: og/twitter`);
+    assert.equal((h.match(/<h1[ >]/g) || []).length, 1, `${own}: precies één h1`);
+    for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
+    assert.ok(/<html lang="(nl|en|fr|de)">/.test(h));
+  }
+});
+
+await test("seo: interne links werken en hreflang-paren zijn wederzijds", () => {
+  const exists = (u) => fs.existsSync(path.join(PUB, u.split("#")[0].split("?")[0], u.endsWith("/") || !path.extname(u.split("?")[0]) ? "index.html" : ""));
+  const alts = new Map();
+  for (const f of pages) {
+    const h = fs.readFileSync(f, "utf8");
+    for (const m of h.matchAll(/(?:href|src)="(\/[^"]*)"/g)) assert.ok(exists(m[1]), `${urlOf(f)}: kapotte link ${m[1]}`);
+    alts.set(urlOf(f), [...h.matchAll(/hreflang="(nl|en|fr|de)" href="https:\/\/bpm-playlist-maker\.pages\.dev([^"]+)"/g)].map((m) => m[2]));
+  }
+  for (const [u, list] of alts) for (const other of list) assert.ok(alts.get(other)?.includes(u), `${u} verwijst naar ${other}, maar niet omgekeerd`);
+});
+
+await test("seo: sitemap bevat alle pagina's en robots.txt wijst ernaar", () => {
+  const sm = fs.readFileSync(path.join(PUB, "sitemap.xml"), "utf8");
+  for (const f of pages) assert.ok(sm.includes(`<loc>https://bpm-playlist-maker.pages.dev${urlOf(f)}</loc>`), urlOf(f));
+  assert.match(fs.readFileSync(path.join(PUB, "robots.txt"), "utf8"), /Sitemap: https:\/\/bpm-playlist-maker\.pages\.dev\/sitemap\.xml/);
+});
+
+await test("seo: de tool-pagina bevat de echte tekst in de HTML (niet pas na JavaScript), in elke taal", () => {
+  const checks = { "/": "Loop op het ritme.", "/en/": "Run to the beat.", "/fr/": "Cours au rythme.", "/de/": "Lauf im Takt." };
+  for (const [u, h1] of Object.entries(checks)) {
+    const h = fs.readFileSync(path.join(PUB, u, "index.html"), "utf8");
+    assert.ok(h.includes(`>${h1}</h1>`), u);
+    assert.ok(!/data-i18n="[^"]+"[^>]*><\/(p|span|h2|button|summary)>/.test(h), `${u}: lege vertaalelementen`);
+  }
+});
+
 // ---------------- proxy ----------------
 
 console.log(`\n${passed} tests geslaagd`);

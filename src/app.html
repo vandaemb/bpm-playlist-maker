@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b2a30">
+  {{head}}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="{{home}}"><img src="/logo.svg" alt="" width="28" height="28"><span data-i18n="app.name">BPM Playlist</span></a>
+    {{langs}}
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="hero.title">Loop op het ritme.</h1>
+      <p data-i18n="hero.sub"></p>
+    </section>
+
+    <nav class="stepper" id="stepper" data-i18n-aria="stepper.aria" aria-label="Stappen">
+      <a href="#step1" data-step="1"><span class="num" aria-hidden="true">1</span><span data-i18n="stepper.1">Tempo</span></a>
+      <a href="#step2" data-step="2"><span class="num" aria-hidden="true">2</span><span data-i18n="stepper.2">Playlist</span></a>
+      <a href="#step3" data-step="3"><span class="num" aria-hidden="true">3</span><span data-i18n="stepper.3">Kopiëren</span></a>
+    </nav>
+
+    <section class="card step" id="step1" aria-labelledby="h-step1">
+      <h2 id="h-step1" class="step-title"><span class="num" aria-hidden="true">1</span><span data-i18n="step1.title">Kies je tempo en genre</span></h2>
+      <p class="step-sub muted" data-i18n="step1.sub"></p>
+      <form id="search-form" novalidate>
+        <div class="tempo">
+          <div class="bib" id="bib"><span class="bib-top" data-i18n="bpm.label">Tempo (BPM)</span><span class="bib-num" id="bpm-label">145 – 155</span><i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><i class="pin d"></i></div>
+          <div class="dual" id="dual">
+            <div class="track"></div>
+            <input id="bpm-lo" type="range" min="40" max="220" step="1" value="145" data-i18n-aria="bpm.lo" aria-label="min BPM">
+            <input id="bpm-hi" type="range" min="40" max="220" step="1" value="155" data-i18n-aria="bpm.hi" aria-label="max BPM">
+          </div>
+          <p class="fit" id="fit" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="filters">
+          <div class="genre-block">
+            <span class="lbl"><span data-i18n="genre.label">Genre</span> <span class="opt">(<span data-i18n="genre.opt">optioneel</span>)</span></span>
+            <div class="chips genres" id="genre-chips" role="group" data-i18n-aria="genre.label" aria-label="Genre"></div>
+            <small class="muted" data-i18n="genre.hint"></small>
+            <details id="filters" class="more">
+              <summary data-i18n="genre.other">Ander genre typen</summary>
+              <input id="genre" type="text" maxlength="60" data-i18n-placeholder="genre.placeholder" placeholder="pop, rock -metal" autocomplete="off" data-i18n-aria="genre.other" aria-label="Genre">
+            </details>
+          </div>
+          <div class="years">
+            <span class="lbl"><span data-i18n="years.label">Uitgebracht tussen</span> <strong id="year-label"></strong></span>
+            <div class="ranges">
+              <label><span data-i18n="years.from">Van</span> <input id="year-from" type="range" step="1" min="1950" max="2026" value="1950"></label>
+              <label><span data-i18n="years.to">Tot</span> <input id="year-to" type="range" step="1" min="1950" max="2026" value="2026"></label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="search-btn" class="primary big" data-i18n="search">Zoek nummers</button>
+        <p class="note" data-i18n="note.dataset"></p>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card step" id="step2" aria-labelledby="h-step2">
+      <h2 id="h-step2" class="step-title"><span class="num" aria-hidden="true">2</span><span data-i18n="step2.title">Stel je playlist samen</span></h2>
+      <p class="step-sub muted" data-i18n="step2.sub"></p>
+      <div id="results-head" hidden>
+        <button type="button" id="add-top" class="good" data-i18n="results.add25">Voeg de eerste 25 toe</button>
+        <button type="button" id="add-all" class="good" data-i18n="results.addAll">Voeg alle nummers toe</button>
+        <button type="button" id="more-btn" class="ghost" hidden data-i18n="results.more">Meer tonen</button>
+      </div>
+      <ul id="results" class="list"></ul>
+
+      <h3 id="h-list" class="sub-title" data-i18n="pl.title">Jouw playlist</h3>
+      <div class="grid one">
+        <label><span data-i18n="sort.label">Sorteren</span>
+          <select id="sort">
+            <option value="" data-i18n="sort.placeholder"></option>
+            <option value="bpm-asc" data-i18n="sort.bpmAsc"></option>
+            <option value="bpm-desc" data-i18n="sort.bpmDesc"></option>
+            <option value="title" data-i18n="sort.title"></option>
+            <option value="title-desc" data-i18n="sort.titleDesc"></option>
+            <option value="artist" data-i18n="sort.artist"></option>
+            <option value="shuffle" data-i18n="sort.shuffle"></option>
+          </select>
+        </label>
+      </div>
+      <p id="pl-summary" class="muted"></p>
+      <ol id="pl-list" class="list"></ol>
+      <p class="muted small" data-i18n="pl.dragHint"></p>
+      <div class="actions">
+        <button type="button" id="clear-btn" class="ghost danger" data-i18n="clear">Lijst leegmaken</button>
+      </div>
+    </section>
+
+    <section class="card step" id="step3" aria-labelledby="h-step3">
+      <h2 id="h-step3" class="step-title"><span class="num" aria-hidden="true">3</span><span data-i18n="step3.title">Naar Spotify of CSV</span></h2>
+      <p class="step-sub muted" data-i18n="step3.sub"></p>
+      <p id="step3-empty" class="step-empty" data-i18n="step3.empty"></p>
+      <div class="actions">
+        <button type="button" id="copy-btn" class="primary" data-i18n="copy">Kopieer Spotify-links</button>
+        <button type="button" id="csv-btn" class="ghost" data-i18n="csv">Download als CSV</button>
+      </div>
+      <div id="export-result" role="status" aria-live="polite"></div>
+      <p class="muted small" data-i18n="csv.hint"></p>
+    </section>
+
+    <section class="demo" aria-labelledby="h-demo">
+      <h2 id="h-demo" data-i18n="demo.title">CSV in Spotify zetten</h2>
+      <div class="screen" role="img" data-i18n-aria="demo.aria" aria-label="Animation">
+        <div class="scene"><div class="mock"><div class="btn-mock big">Kopieer Spotify-links</div><div class="line dim">&#10003; 25</div></div><p data-i18n="demo.s1"></p></div>
+        <div class="scene"><div class="mock"><div class="line">&#9835; Spotify (desktop)</div><div class="line dim">Library &nbsp; <span class="link">+</span></div></div><p data-i18n="demo.s2"></p></div>
+        <div class="scene"><div class="mock"><div class="line dim">Library &nbsp; <span class="link">+</span></div><div class="menu">Playlist</div></div><p data-i18n="demo.s3"></p></div>
+        <div class="scene"><div class="mock"><div class="line pick">Playlist #1</div><div class="btn-mock">Add tracks</div><div class="line dim empty">&#8593;</div></div><p data-i18n="demo.s4"></p></div>
+        <div class="scene"><div class="mock"><div class="keys"><kbd>Ctrl</kbd> + <kbd>V</kbd></div><div class="keys"><kbd>&#8984;</kbd> + <kbd>V</kbd></div></div><p data-i18n="demo.s5"></p></div>
+        <div class="scene"><div class="mock"><div class="line">1. Track &middot; Artist</div><div class="line">2. Track &middot; Artist</div><div class="line">3. Track &middot; Artist</div></div><p data-i18n="demo.s6"></p></div>
+      </div>
+    </section>
+
+    {{explore}}
+
+    <section class="faq" aria-labelledby="h-faq">
+      <h2 id="h-faq" data-i18n="faq.title">Veelgestelde vragen</h2>
+      <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+      <details id="faq-operators"><summary data-i18n="faq.q2"></summary>
+        <p data-i18n="faq.a2"></p>
+        <ul class="ops">
+          <li data-i18n="faq.op1"></li>
+          <li data-i18n="faq.op2"></li>
+          <li data-i18n="faq.op3"></li>
+          <li data-i18n="faq.op4"></li>
+        </ul>
+        <p data-i18n="faq.a2b"></p>
+      </details>
+      <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+      <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+      <details><summary data-i18n="faq.q7"></summary><p data-i18n="faq.a7"></p></details>
+      <details><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
+    </section>
+    <section class="coffee">
+      <a href="https://buymeacoffee.com/marcvd" target="_blank" rel="noopener" class="bmc-link"><img class="bmc" src="/bmc-logo.png" alt="Buy me a coffee" width="196" height="66"></a>
+      <p data-i18n="coffee.text"></p>
+      <a class="pill" href="https://buymeacoffee.com/marcvd" target="_blank" rel="noopener">&#9749; <span data-i18n="coffee.link">Buy me a coffee</span></a>
+    </section>
+  </main>
+
+  <footer>
+    {{footnav}}
+    <p><span data-i18n="footer.pre"></span> <a href="https://zenodo.org/records/11453410" target="_blank" rel="noopener">Almost a million Spotify tracks</a>, <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset</a> <span data-i18n="footer.post"></span></p>
+  <p class="credit"><span data-i18n="footer.photo"></span>: <a href="https://www.pexels.com/nl-nl/foto/vrouw-mevrouw-berg-wandelen-5733614/" target="_blank" rel="noopener">Gregory Costa / Pexels</a></p>
+  </footer>
+</body>
+</html>

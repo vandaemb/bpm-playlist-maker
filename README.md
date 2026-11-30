@@ -75,3 +75,11 @@ De export naar Spotify, de Spotify-login en het zelf zoeken op Spotify zijn verw
 ## Alles in één keer naar Spotify
 
 De knop "Kopieer Spotify-links" zet alle links onder elkaar op het klembord. Plakken (Ctrl+V / ⌘+V) in een lege afspeellijst in de Spotify-app op de computer voegt de nummers toe. Dit gedrag is niet door ons getest tegen de echte Spotify-app; de CSV blijft als terugval. De animatie boven de FAQ toont de zes stappen.
+
+## SEO-pagina's en build
+
+`public/**/index.html` (tool in 4 talen, 12 gidsen, 24 tempopagina's), `sitemap.xml` en `robots.txt` worden **gegenereerd** door:
+
+    node tools/build-pages.mjs
+
+Bron: `src/app.html` (sjabloon), `public/js/i18n.js` (vertalingen) en `tools/content/*.mjs` (gidsen, tempoteksten). Pas die aan, draai het script en commit de output (Cloudflare heeft geen build-commando nodig). `python3 tools/make-images.py` maakt `og.jpg` en `apple-touch-icon.png`. Tests: `node test/run.mjs` en `python3 test/e2e.py` (met `node test/e2e-server.mjs` actief).

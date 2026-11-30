@@ -83,7 +83,7 @@ const D = {
     "csv.link": "Spotify-link",
     "faq.title": "Veelgestelde vragen",
     "faq.q1": "Hoe werkt het?",
-    "faq.a1": "Kies je tempo (of tik op Wandelen, Joggen, Lopen…), klik op Zoek nummers en voeg toe wat je wilt. De populairste nummers staan bovenaan. Via Meer filters stel je een marge, een genre en de periode van uitgave in.",
+    "faq.a1": "Sleep de twee handvatten naar het tempobereik dat je wilt (de regel eronder zegt bij welke activiteit het past), kies eventueel genres en een periode, en klik op Zoek nummers. Voeg toe wat je wilt: de populairste nummers staan bovenaan. Kopieer daarna de Spotify-links of download een CSV.",
     "faq.q2": "Hoe gebruik ik operators in het genreveld?",
     "faq.a2": "In het genreveld kun je meerdere genres combineren:",
     "faq.op1": "pop, rock → pop of rock (scheid met een komma, | of het woord or)",
@@ -196,7 +196,7 @@ const D = {
     "csv.link": "Spotify link",
     "faq.title": "Frequently asked questions",
     "faq.q1": "How does it work?",
-    "faq.a1": "Choose your tempo (or tap Walk, Jog, Run…), click Find tracks and add what you like. The most popular tracks come first. Under More filters you can set a margin, a genre and the release period.",
+    "faq.a1": "Drag the two handles to the tempo range you want (the line below says which activity it suits), optionally pick genres and a period, and click Find tracks. Add what you like: the most popular tracks come first. Then copy the Spotify links or download a CSV.",
     "faq.q2": "How do I use operators in the genre field?",
     "faq.a2": "In the genre field you can combine several genres:",
     "faq.op1": "pop, rock → pop or rock (separate with a comma, | or the word or)",
@@ -309,7 +309,7 @@ const D = {
     "csv.link": "Lien Spotify",
     "faq.title": "Questions fréquentes",
     "faq.q1": "Comment ça marche ?",
-    "faq.a1": "Choisis ton tempo (ou touche Marche, Jogging, Course…), clique sur Chercher des titres et ajoute ce que tu veux. Les titres les plus populaires sont en premier. Sous Plus de filtres, tu règles la marge, le genre et la période de sortie.",
+    "faq.a1": "Fais glisser les deux poignées vers la plage de tempo voulue (la ligne en dessous indique l'activité qui lui convient), choisis éventuellement des genres et une période, puis clique sur Chercher des titres. Ajoute ce que tu veux : les titres les plus populaires sont en premier. Ensuite, copie les liens Spotify ou télécharge un CSV.",
     "faq.q2": "Comment utiliser les opérateurs dans le champ genre ?",
     "faq.a2": "Dans le champ genre, tu peux combiner plusieurs genres :",
     "faq.op1": "pop, rock → pop ou rock (sépare avec une virgule, | ou le mot or)",
@@ -422,7 +422,7 @@ const D = {
     "csv.link": "Spotify-Link",
     "faq.title": "Häufige Fragen",
     "faq.q1": "Wie funktioniert es?",
-    "faq.a1": "Wähle dein Tempo (oder tippe auf Gehen, Joggen, Laufen…), klicke auf Titel suchen und füge hinzu, was dir gefällt. Die beliebtesten Titel stehen oben. Unter Mehr Filter stellst du Spielraum, Genre und Erscheinungszeitraum ein.",
+    "faq.a1": "Ziehe die beiden Griffe auf den gewünschten Tempobereich (die Zeile darunter sagt, zu welcher Aktivität er passt), wähle optional Genres und einen Zeitraum und klicke auf Titel suchen. Füge hinzu, was dir gefällt: die beliebtesten Titel stehen oben. Kopiere danach die Spotify-Links oder lade eine CSV herunter.",
     "faq.q2": "Wie nutze ich Operatoren im Genre-Feld?",
     "faq.a2": "Im Genre-Feld kannst du mehrere Genres kombinieren:",
     "faq.op1": "pop, rock → pop oder rock (trenne mit Komma, | oder dem Wort or)",
@@ -462,6 +462,9 @@ const D = {
 export const dictionaries = D;
 
 function detect() {
+  // elke taal heeft een eigen webadres (/, /en/, /fr/, /de/): de taal van de pagina wint
+  const page = typeof document !== "undefined" ? document.documentElement.lang : "";
+  if (LANGS.includes(page)) return page;
   try {
     const saved = localStorage.getItem(STORE);
     if (LANGS.includes(saved)) return saved;
@@ -487,7 +490,7 @@ export function apply(root = document) {
   for (const el of root.querySelectorAll("[data-i18n-placeholder]")) el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
   for (const el of root.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
   for (const el of root.querySelectorAll("[data-i18n-title]")) el.setAttribute("title", t(el.dataset.i18nTitle));
-  for (const b of root.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  for (const b of root.querySelectorAll("[data-lang]")) b.setAttribute("aria-current", String(b.dataset.lang === lang));
 }
 
 export function setLang(next) {

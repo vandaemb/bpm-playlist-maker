@@ -11,13 +11,14 @@ for (const line of headersFile.split("\n").slice(1)) {
   if (!m) break; // alleen het eerste blok (/*)
   secHeaders[m[1]] = m[2];
 }
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".txt": "text/plain", ".xml": "application/xml" };
 
 http
   .createServer((req, res) => {
     const u = new URL(req.url, "http://x");
-    const file = path.join(root, u.pathname === "/" ? "index.html" : u.pathname);
-    if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    let file = path.join(root, decodeURIComponent(u.pathname));
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+    if (!file.startsWith(root) || !fs.existsSync(file)) {
       res.writeHead(404);
       return res.end();
     }

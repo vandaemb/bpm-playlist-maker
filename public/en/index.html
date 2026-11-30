@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b2a30">
+  <title>BPM Playlist: find songs by tempo for running and walking</title>
+  <meta name="description" content="Pick your tempo in BPM, a genre and a period and find songs at your pace from over 150,000 tracks. Free, no account. Copy the links straight into Spotify.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://bpm-playlist-maker.pages.dev/en/">
+  <link rel="alternate" hreflang="nl" href="https://bpm-playlist-maker.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://bpm-playlist-maker.pages.dev/en/">
+  <link rel="alternate" hreflang="fr" href="https://bpm-playlist-maker.pages.dev/fr/">
+  <link rel="alternate" hreflang="de" href="https://bpm-playlist-maker.pages.dev/de/">
+  <link rel="alternate" hreflang="x-default" href="https://bpm-playlist-maker.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BPM Playlist">
+  <meta property="og:title" content="BPM Playlist: find songs by tempo for running and walking">
+  <meta property="og:description" content="Pick your tempo in BPM, a genre and a period and find songs at your pace from over 150,000 tracks. Free, no account. Copy the links straight into Spotify.">
+  <meta property="og:url" content="https://bpm-playlist-maker.pages.dev/en/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="nl_BE">
+  <meta property="og:locale:alternate" content="fr_BE">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:image" content="https://bpm-playlist-maker.pages.dev/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BPM Playlist: run to the rhythm">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BPM Playlist: find songs by tempo for running and walking">
+  <meta name="twitter:description" content="Pick your tempo in BPM, a genre and a period and find songs at your pace from over 150,000 tracks. Free, no account. Copy the links straight into Spotify.">
+  <meta name="twitter:image" content="https://bpm-playlist-maker.pages.dev/og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BPM Playlist","url":"https://bpm-playlist-maker.pages.dev/en/","description":"Pick your tempo in BPM, a genre and a period and find songs at your pace from over 150,000 tracks. Free, no account. Copy the links straight into Spotify.","inLanguage":"en","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://bpm-playlist-maker.pages.dev/og.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How does it work?","acceptedAnswer":{"@type":"Answer","text":"Drag the two handles to the tempo range you want (the line below says which activity it suits), optionally pick genres and a period, and click Find tracks. Add what you like: the most popular tracks come first. Then copy the Spotify links or download a CSV."}},{"@type":"Question","name":"How do I use operators in the genre field?","acceptedAnswer":{"@type":"Answer","text":"In the genre field you can combine several genres: pop, rock → pop or rock (separate with a comma, | or the word or) dance pop → both words must be in the same genre tag pop -rap → pop, but no rap (also: pop not rap) belgian, dutch → e.g. tracks by artists with a Belgian or Dutch tag There is no real country field: country words like belgian, dutch, german or french only work if the artist is tagged that way. Leave the field empty to see everything."}},{"@type":"Question","name":"How do I put my playlist in Spotify?","acceptedAnswer":{"@type":"Answer","text":"Under Your playlist, click Copy Spotify links. Open the Spotify app on your computer and create a new playlist. Click with your mouse just below the Add tracks button in the empty list so the list is active, and only then paste with Ctrl+V (Windows) or ⌘+V (Mac). The tracks appear. See also the video above. Doesn't work (e.g. on your phone or in Spotify in the browser)? Download the CSV, open the file and click the Spotify links one by one: in Spotify choose the three dots, then Add to playlist."}},{"@type":"Question","name":"What is in the CSV file?","acceptedAnswer":{"@type":"Answer","text":"The CSV file holds title, artist, BPM and a Spotify link per track. You can open it in Excel, Numbers or Google Sheets."}},{"@type":"Question","name":"Can I also put the playlist in Apple Music or another service?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Services like TuneMyMusic or Soundiiz can transfer track lists between streaming services. Look up how to import a list there, and check whether they accept your CSV or Spotify links, as this differs per service."}},{"@type":"Question","name":"How reliable is the list?","acceptedAnswer":{"@type":"Answer","text":"The list is a snapshot up to and including 2024: newer tracks are missing. Tempos are Spotify estimates and are sometimes off (double or half). The year is the album's release year. Tracks without an artist name in the source were left out, so not every track is included. Some tracks have no release year; they only appear when the year range is fully open."}}]}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/en/"><img src="/logo.svg" alt="" width="28" height="28"><span data-i18n="app.name">BPM Playlist</span></a>
+    <nav class="langs" aria-label="Language"><a href="/" hreflang="nl" lang="nl" data-lang="nl" aria-current="false">NL</a><a href="/en/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" aria-current="false">FR</a><a href="/de/" hreflang="de" lang="de" data-lang="de" aria-current="false">DE</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="hero.title">Run to the beat.</h1>
+      <p data-i18n="hero.sub">Pick your tempo and get a playlist for jogging, walking or working out.</p>
+    </section>
+
+    <nav class="stepper" id="stepper" data-i18n-aria="stepper.aria" aria-label="Steps">
+      <a href="#step1" data-step="1"><span class="num" aria-hidden="true">1</span><span data-i18n="stepper.1">Tempo</span></a>
+      <a href="#step2" data-step="2"><span class="num" aria-hidden="true">2</span><span data-i18n="stepper.2">Playlist</span></a>
+      <a href="#step3" data-step="3"><span class="num" aria-hidden="true">3</span><span data-i18n="stepper.3">Copy</span></a>
+    </nav>
+
+    <section class="card step" id="step1" aria-labelledby="h-step1">
+      <h2 id="h-step1" class="step-title"><span class="num" aria-hidden="true">1</span><span data-i18n="step1.title">Choose tempo and genre</span></h2>
+      <p class="step-sub muted" data-i18n="step1.sub">Drag the handles and optionally pick a genre and a period.</p>
+      <form id="search-form" novalidate>
+        <div class="tempo">
+          <div class="bib" id="bib"><span class="bib-top" data-i18n="bpm.label">Tempo (BPM)</span><span class="bib-num" id="bpm-label">145 – 155</span><i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><i class="pin d"></i></div>
+          <div class="dual" id="dual">
+            <div class="track"></div>
+            <input id="bpm-lo" type="range" min="40" max="220" step="1" value="145" data-i18n-aria="bpm.lo" aria-label="Minimum BPM">
+            <input id="bpm-hi" type="range" min="40" max="220" step="1" value="155" data-i18n-aria="bpm.hi" aria-label="Maximum BPM">
+          </div>
+          <p class="fit" id="fit" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="filters">
+          <div class="genre-block">
+            <span class="lbl"><span data-i18n="genre.label">Genre</span> <span class="opt">(<span data-i18n="genre.opt">optional</span>)</span></span>
+            <div class="chips genres" id="genre-chips" role="group" data-i18n-aria="genre.label" aria-label="Genre"></div>
+            <small class="muted" data-i18n="genre.hint">Tap a genre to include it, tap again to exclude it.</small>
+            <details id="filters" class="more">
+              <summary data-i18n="genre.other">Type another genre</summary>
+              <input id="genre" type="text" maxlength="60" data-i18n-placeholder="genre.placeholder" placeholder="e.g. pop, rock -metal" autocomplete="off" data-i18n-aria="genre.other" aria-label="Type another genre">
+            </details>
+          </div>
+          <div class="years">
+            <span class="lbl"><span data-i18n="years.label">Released between</span> <strong id="year-label"></strong></span>
+            <div class="ranges">
+              <label><span data-i18n="years.from">From</span> <input id="year-from" type="range" step="1" min="1950" max="2026" value="1950"></label>
+              <label><span data-i18n="years.to">To</span> <input id="year-to" type="range" step="1" min="1950" max="2026" value="2026"></label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="search-btn" class="primary big" data-i18n="search">Find tracks</button>
+        <p class="note" data-i18n="note.dataset">The list contains tracks up to and including 2024. Newer tracks are not included.</p>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card step" id="step2" aria-labelledby="h-step2">
+      <h2 id="h-step2" class="step-title"><span class="num" aria-hidden="true">2</span><span data-i18n="step2.title">Build your playlist</span></h2>
+      <p class="step-sub muted" data-i18n="step2.sub">Add tracks from the results, then sort them or drag them into the order you like.</p>
+      <div id="results-head" hidden>
+        <button type="button" id="add-top" class="good" data-i18n="results.add25">Add the first 25</button>
+        <button type="button" id="add-all" class="good" data-i18n="results.addAll">Add all tracks</button>
+        <button type="button" id="more-btn" class="ghost" hidden data-i18n="results.more">Show more</button>
+      </div>
+      <ul id="results" class="list"></ul>
+
+      <h3 id="h-list" class="sub-title" data-i18n="pl.title">Your playlist</h3>
+      <div class="grid one">
+        <label><span data-i18n="sort.label">Sort</span>
+          <select id="sort">
+            <option value="" data-i18n="sort.placeholder">Choose an order…</option>
+            <option value="bpm-asc" data-i18n="sort.bpmAsc">BPM low → high</option>
+            <option value="bpm-desc" data-i18n="sort.bpmDesc">BPM high → low</option>
+            <option value="title" data-i18n="sort.title">Title A → Z</option>
+            <option value="title-desc" data-i18n="sort.titleDesc">Title Z → A</option>
+            <option value="artist" data-i18n="sort.artist">Artist A → Z</option>
+            <option value="shuffle" data-i18n="sort.shuffle">Shuffle</option>
+          </select>
+        </label>
+      </div>
+      <p id="pl-summary" class="muted"></p>
+      <ol id="pl-list" class="list"></ol>
+      <p class="muted small" data-i18n="pl.dragHint">Drag a track to change the order, or use the arrows.</p>
+      <div class="actions">
+        <button type="button" id="clear-btn" class="ghost danger" data-i18n="clear">Clear list</button>
+      </div>
+    </section>
+
+    <section class="card step" id="step3" aria-labelledby="h-step3">
+      <h2 id="h-step3" class="step-title"><span class="num" aria-hidden="true">3</span><span data-i18n="step3.title">To Spotify or CSV</span></h2>
+      <p class="step-sub muted" data-i18n="step3.sub">Copy the links for Spotify or download a CSV file.</p>
+      <p id="step3-empty" class="step-empty" data-i18n="step3.empty">Add some tracks in step 2 first.</p>
+      <div class="actions">
+        <button type="button" id="copy-btn" class="primary" data-i18n="copy">Copy Spotify links</button>
+        <button type="button" id="csv-btn" class="ghost" data-i18n="csv">Download as CSV</button>
+      </div>
+      <div id="export-result" role="status" aria-live="polite"></div>
+      <p class="muted small" data-i18n="csv.hint">Tip: click Copy Spotify links and paste them into a playlist in the Spotify app on your computer. See the explanation below.</p>
+    </section>
+
+    <section class="demo" aria-labelledby="h-demo">
+      <h2 id="h-demo" data-i18n="demo.title">How to put the playlist in Spotify</h2>
+      <div class="screen" role="img" data-i18n-aria="demo.aria" aria-label="Six-step animation: copy links, open the Spotify desktop app, create a new playlist, click in the list, paste, tracks appear.">
+        <div class="scene"><div class="mock"><div class="btn-mock big">Kopieer Spotify-links</div><div class="line dim">&#10003; 25</div></div><p data-i18n="demo.s1">1. On this site, click Copy Spotify links.</p></div>
+        <div class="scene"><div class="mock"><div class="line">&#9835; Spotify (desktop)</div><div class="line dim">Library &nbsp; <span class="link">+</span></div></div><p data-i18n="demo.s2">2. Open the Spotify app on your computer (not on your phone).</p></div>
+        <div class="scene"><div class="mock"><div class="line dim">Library &nbsp; <span class="link">+</span></div><div class="menu">Playlist</div></div><p data-i18n="demo.s3">3. Click + next to Your Library and choose Playlist.</p></div>
+        <div class="scene"><div class="mock"><div class="line pick">Playlist #1</div><div class="btn-mock">Add tracks</div><div class="line dim empty">&#8593;</div></div><p data-i18n="demo.s4">4. Click with your mouse just below the Add tracks button (in the empty list). This makes the list active in Spotify.</p></div>
+        <div class="scene"><div class="mock"><div class="keys"><kbd>Ctrl</kbd> + <kbd>V</kbd></div><div class="keys"><kbd>&#8984;</kbd> + <kbd>V</kbd></div></div><p data-i18n="demo.s5">5. Paste: press Ctrl and V (Windows) or ⌘ and V (Mac).</p></div>
+        <div class="scene"><div class="mock"><div class="line">1. Track &middot; Artist</div><div class="line">2. Track &middot; Artist</div><div class="line">3. Track &middot; Artist</div></div><p data-i18n="demo.s6">6. All tracks appear. Give the list a name. Done!</p></div>
+      </div>
+    </section>
+
+    <section class="card explore" aria-labelledby="h-explore">
+      <h2 id="h-explore">More on tempo, cadence and music</h2>
+      <p class="muted">Short guides and track lists by tempo.</p>
+      <div class="explore-grid">
+        <div><h3>Guides</h3><ul><li><a href="/en/guides/running-cadence/">Running cadence: how many steps per minute suit you?</a></li><li><a href="/en/guides/heart-rate-zones/">Heart rate zones: how to calculate and use them when running</a></li><li><a href="/en/guides/music-and-performance/">Music and performance: what does tempo do for your training?</a></li></ul></div>
+        <div><h3>Playlists by tempo</h3><ul><li><a href="/en/playlist/110-bpm/"><strong>110 BPM</strong> <span>brisk walking and cooldowns</span></a></li><li><a href="/en/playlist/130-bpm/"><strong>130 BPM</strong> <span>power walking and a very easy warm-up</span></a></li><li><a href="/en/playlist/150-bpm/"><strong>150 BPM</strong> <span>easy jogging</span></a></li><li><a href="/en/playlist/160-bpm/"><strong>160 BPM</strong> <span>steady jogging</span></a></li><li><a href="/en/playlist/170-bpm/"><strong>170 BPM</strong> <span>a solid steady run</span></a></li><li><a href="/en/playlist/180-bpm/"><strong>180 BPM</strong> <span>fast running and tempo workouts</span></a></li></ul></div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="h-faq">
+      <h2 id="h-faq" data-i18n="faq.title">Frequently asked questions</h2>
+      <details><summary data-i18n="faq.q1">How does it work?</summary><p data-i18n="faq.a1">Drag the two handles to the tempo range you want (the line below says which activity it suits), optionally pick genres and a period, and click Find tracks. Add what you like: the most popular tracks come first. Then copy the Spotify links or download a CSV.</p></details>
+      <details id="faq-operators"><summary data-i18n="faq.q2">How do I use operators in the genre field?</summary>
+        <p data-i18n="faq.a2">In the genre field you can combine several genres:</p>
+        <ul class="ops">
+          <li data-i18n="faq.op1">pop, rock → pop or rock (separate with a comma, | or the word or)</li>
+          <li data-i18n="faq.op2">dance pop → both words must be in the same genre tag</li>
+          <li data-i18n="faq.op3">pop -rap → pop, but no rap (also: pop not rap)</li>
+          <li data-i18n="faq.op4">belgian, dutch → e.g. tracks by artists with a Belgian or Dutch tag</li>
+        </ul>
+        <p data-i18n="faq.a2b">There is no real country field: country words like belgian, dutch, german or french only work if the artist is tagged that way. Leave the field empty to see everything.</p>
+      </details>
+      <details><summary data-i18n="faq.q3">How do I put my playlist in Spotify?</summary><p data-i18n="faq.a3">Under Your playlist, click Copy Spotify links. Open the Spotify app on your computer and create a new playlist. Click with your mouse just below the Add tracks button in the empty list so the list is active, and only then paste with Ctrl+V (Windows) or ⌘+V (Mac). The tracks appear. See also the video above. Doesn't work (e.g. on your phone or in Spotify in the browser)? Download the CSV, open the file and click the Spotify links one by one: in Spotify choose the three dots, then Add to playlist.</p></details>
+      <details><summary data-i18n="faq.q5">What is in the CSV file?</summary><p data-i18n="faq.a5">The CSV file holds title, artist, BPM and a Spotify link per track. You can open it in Excel, Numbers or Google Sheets.</p></details>
+      <details><summary data-i18n="faq.q7">Can I also put the playlist in Apple Music or another service?</summary><p data-i18n="faq.a7">Not directly. Services like TuneMyMusic or Soundiiz can transfer track lists between streaming services. Look up how to import a list there, and check whether they accept your CSV or Spotify links, as this differs per service.</p></details>
+      <details><summary data-i18n="faq.q6">How reliable is the list?</summary><p data-i18n="faq.a6">The list is a snapshot up to and including 2024: newer tracks are missing. Tempos are Spotify estimates and are sometimes off (double or half). The year is the album's release year. Tracks without an artist name in the source were left out, so not every track is included. Some tracks have no release year; they only appear when the year range is fully open.</p></details>
+    </section>
+    <section class="coffee">
+      <a href="https://buymeacoffee.com/marcvd" target="_blank" rel="noopener" class="bmc-link"><img class="bmc" src="/bmc-logo.png" alt="Buy me a coffee" width="196" height="66"></a>
+      <p data-i18n="coffee.text">Do you find this site useful? It is free. A small contribution helps keep it running.</p>
+      <a class="pill" href="https://buymeacoffee.com/marcvd" target="_blank" rel="noopener">&#9749; <span data-i18n="coffee.link">Buy me a coffee</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="footnav" aria-label="Read more"><a href="/en/guides/running-cadence/">Running cadence</a> · <a href="/en/guides/heart-rate-zones/">Heart rate zones</a> · <a href="/en/guides/music-and-performance/">Music and performance</a> · <a href="/en/playlist/110-bpm/">110 BPM</a> · <a href="/en/playlist/130-bpm/">130 BPM</a> · <a href="/en/playlist/150-bpm/">150 BPM</a> · <a href="/en/playlist/160-bpm/">160 BPM</a> · <a href="/en/playlist/170-bpm/">170 BPM</a> · <a href="/en/playlist/180-bpm/">180 BPM</a></nav>
+    <p><span data-i18n="footer.pre">Track list with BPM, genre and year:</span> <a href="https://zenodo.org/records/11453410" target="_blank" rel="noopener">Almost a million Spotify tracks</a>, <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset</a> <span data-i18n="footer.post">(Zenodo, CC BY 4.0 licence) and Spotify Tracks Dataset (BSD), edited and shortened for this site. No accounts, nothing about you is stored on a server.</span></p>
+  <p class="credit"><span data-i18n="footer.photo">Background photo</span>: <a href="https://www.pexels.com/nl-nl/foto/vrouw-mevrouw-berg-wandelen-5733614/" target="_blank" rel="noopener">Gregory Costa / Pexels</a></p>
+  </footer>
+</body>
+</html>
