@@ -160,8 +160,24 @@ async function onSearch(ev) {
   } finally {
     $("search-btn").disabled = false;
     renderResults();
+    updateSteps();
     if (state.all.length) scrollToEl($("step2"), "start");
   }
+}
+
+// Staat van de drie stappen: klaar (groen), nu aan de beurt (oranje), nog niet aan de beurt (grijs).
+function updateSteps() {
+  const hasPlaylist = state.playlist.items.length > 0;
+  const done = [state.all.length > 0, hasPlaylist, false];
+  const cur = done.findIndex((d) => !d);
+  done.forEach((d, i) => {
+    const st = d ? "done" : i === cur ? "current" : "todo";
+    $(`step${i + 1}`).dataset.state = st;
+    document.querySelector(`#stepper [data-step="${i + 1}"]`).dataset.state = st;
+  });
+  $("copy-btn").disabled = !hasPlaylist;
+  $("csv-btn").disabled = !hasPlaylist;
+  $("step3-empty").hidden = hasPlaylist;
 }
 
 function scrollToEl(el, block) {
@@ -271,6 +287,7 @@ function renderPlaylist() {
   if (items.length && totalMs > 0) parts.push(L.formatDuration(totalMs));
   $("pl-summary").textContent = items.length ? parts.join(" · ") : t("pl.empty");
   if (state.results.length) renderResults();
+  updateSteps();
 }
 
 // ---------- export ----------
@@ -346,7 +363,6 @@ function setupTempo() {
     $("dual").style.setProperty("--lo", `${((a - min) / (max - min)) * 100}%`);
     $("dual").style.setProperty("--hi", `${((b - min) / (max - min)) * 100}%`);
     $("bpm-label").textContent = a === b ? `${a}` : `${a} – ${b}`;
-    $("bib").style.setProperty("--beat", `${(60 / Math.max(40, (a + b) / 2)).toFixed(3)}s`);
     $("fit").textContent = t("fit", { activity: t(`preset.${activityFor((a + b) / 2)}`) });
     // het handvat dat het laatst bewogen is, komt bovenaan zodat beide bereikbaar blijven
     if (moved === "lo") { lo.style.zIndex = "2"; hi.style.zIndex = "1"; }

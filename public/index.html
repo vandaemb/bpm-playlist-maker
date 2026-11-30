@@ -28,6 +28,12 @@
       <p data-i18n="hero.sub"></p>
     </section>
 
+    <nav class="stepper" id="stepper" data-i18n-aria="stepper.aria" aria-label="Stappen">
+      <a href="#step1" data-step="1"><span class="num" aria-hidden="true">1</span><span data-i18n="stepper.1">Tempo</span></a>
+      <a href="#step2" data-step="2"><span class="num" aria-hidden="true">2</span><span data-i18n="stepper.2">Playlist</span></a>
+      <a href="#step3" data-step="3"><span class="num" aria-hidden="true">3</span><span data-i18n="stepper.3">Kopiëren</span></a>
+    </nav>
+
     <section class="card step" id="step1" aria-labelledby="h-step1">
       <h2 id="h-step1" class="step-title"><span class="num" aria-hidden="true">1</span><span data-i18n="step1.title">Kies je tempo en genre</span></h2>
       <p class="step-sub muted" data-i18n="step1.sub"></p>
@@ -102,6 +108,7 @@
     <section class="card step" id="step3" aria-labelledby="h-step3">
       <h2 id="h-step3" class="step-title"><span class="num" aria-hidden="true">3</span><span data-i18n="step3.title">Kopieer naar Spotify of CSV</span></h2>
       <p class="step-sub muted" data-i18n="step3.sub"></p>
+      <p id="step3-empty" class="step-empty" data-i18n="step3.empty"></p>
       <div class="actions">
         <button type="button" id="copy-btn" class="primary" data-i18n="copy">Kopieer Spotify-links</button>
         <button type="button" id="csv-btn" class="ghost" data-i18n="csv">Download als CSV</button>

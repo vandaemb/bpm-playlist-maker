@@ -236,16 +236,13 @@ h2 { font-size: 1.45rem; }
 .faq h2, .demo h2 { text-align: left; font-size: 1.45rem; }
 .card { border: 1px solid var(--line); box-shadow: none; }
 .step { position: relative; margin: 30px 0; }
-.step + .step::before { content: ""; position: absolute; left: 39px; top: -31px; height: 30px; border-left: 3px dashed var(--accent); }
 .step-title .num { background: var(--accent); color: var(--accent-ink); font-family: var(--display); font-style: italic; }
 
-.bib { position: relative; width: min(100%, 380px); margin: 8px auto 18px; background: #fff; color: #0f1b2d; border-radius: 6px; padding-bottom: 16px; text-align: center; transform: rotate(-1.5deg); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15), 0 14px 26px -14px rgba(15, 27, 45, 0.55); animation: beat var(--beat, 0.4s) ease-out infinite; }
+.bib { position: relative; width: min(100%, 380px); margin: 8px auto 18px; background: #fff; color: #0f1b2d; border-radius: 6px; padding-bottom: 16px; text-align: center; transform: rotate(-1.5deg); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15), 0 14px 26px -14px rgba(15, 27, 45, 0.55); }
 .bib-top { display: block; background: var(--accent); color: #0f1b2d; font-weight: 800; font-size: 0.8rem; padding: 6px 0; border-radius: 6px 6px 0 0; }
 .bib-num { display: block; padding: 12px 14px 0; font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(2.3rem, 11vw, 3.7rem); line-height: 1.05; white-space: nowrap; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .pin { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #d3d9e0; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35); }
 .pin.a { top: 38px; left: 10px; } .pin.b { top: 38px; right: 10px; } .pin.c { bottom: 8px; left: 10px; } .pin.d { bottom: 8px; right: 10px; }
-@keyframes beat { 0% { transform: rotate(-1.5deg) scale(1.035); } 40%, 100% { transform: rotate(-1.5deg) scale(1); } }
-@media (prefers-reduced-motion: reduce) { .bib { animation: none; } }
 
 .fit { display: block; width: fit-content; margin: 2px auto 0; padding: 5px 14px; border-radius: 99px; background: var(--fill); font-size: 0.9rem; }
 .dual .track { background: color-mix(in srgb, var(--ink) 14%, transparent); }
@@ -264,3 +261,40 @@ button.danger { color: var(--bad); }
 .screen { border: 1px solid var(--line); }
 .pill { background: #ffdd00; }
 input[type="text"], input[type="search"], select { border-radius: 14px; }
+
+/* ---- sportiever: weide met joggers achter een donkere laag ---- */
+html { background: #070b14; }
+body { background: transparent; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(5, 8, 15, 0.58), rgba(5, 8, 15, 0.8)), url("bg.svg") center bottom / cover no-repeat; }
+.bar, .hero, .demo h2, .faq h2, footer, .coffee { color: #f3f6fa; }
+.hero p, footer, .coffee p { color: #c3ccd9; }
+.hero p { color: #d3dae5; }
+.brand { color: #fff; }
+.langs { background: rgba(255, 255, 255, 0.14); }
+.langs button { color: #d8dfea; }
+.langs button[aria-pressed="true"] { background: #fff; color: #0f1b2d; }
+.card, .faq details, .screen { border-color: transparent; }
+@media (min-width: 1200px) { .coffee { color: var(--ink); } .coffee p { color: var(--muted); } }
+
+/* stappenbalk: blijft bovenaan staan zodat je altijd weet waar je bent */
+.stepper { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; margin: 0 -20px; padding: 10px 20px; background: rgba(7, 11, 20, 0.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.stepper a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 6px; border-radius: 99px; text-decoration: none; font-weight: 700; font-size: 0.95rem; color: #aab4c4; background: rgba(255, 255, 255, 0.08); }
+.stepper .num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 0.85rem; }
+.stepper a[data-state="current"] { background: var(--accent); color: #0f1b2d; }
+.stepper a[data-state="current"] .num { background: #0f1b2d; color: #fff; }
+.stepper a[data-state="done"] { background: #248a3d; color: #fff; }
+.stepper a[data-state="done"] .num { font-size: 0; background: #fff; color: #248a3d; }
+.stepper a[data-state="done"] .num::after, .step[data-state="done"] .num::after { content: "\2713"; font-size: 0.95rem; font-weight: 900; }
+
+/* elke stap = eigen kaart met een gekleurde kop */
+.step { margin: 22px 0; overflow: hidden; padding-top: 0; }
+.step-title { margin: 0 -24px 14px; padding: 14px 24px; gap: 12px; font-size: 1.3rem; background: #cfd6de; color: #0f1b2d; }
+.step[data-state="current"] .step-title { background: var(--accent); }
+.step[data-state="done"] .step-title { background: #248a3d; color: #fff; }
+.step .step-title .num { background: #0f1b2d; color: #fff; }
+.step[data-state="done"] .step-title .num { background: #fff; color: #248a3d; font-size: 0; }
+.step[data-state="todo"] .step-sub { opacity: 0.7; }
+@media (prefers-color-scheme: dark) { .step-title { background: #26324a; color: #edf1f6; } .step[data-state="current"] .step-title { color: #0a1120; } }
+.step-empty { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 560px) { .step-title { margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; } .stepper { margin: 0 -20px; } }
+@media (min-width: 800px) { .stepper { margin: 0; border-radius: 20px; top: 8px; } }

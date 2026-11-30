@@ -208,6 +208,13 @@ with sync_playwright() as p:
     pg.click("#add-all")
     wait_until(lambda: pg.evaluate("(() => { const r = document.getElementById('copy-btn').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()"))
     assert pg.evaluate("getComputedStyle(document.getElementById('add-all')).backgroundColor") == "rgb(36, 138, 61)"
+    # staat van de stappen: 1 en 2 klaar, 3 aan de beurt en bruikbaar; bij leeg lijstje staat 3 uit
+    assert [pg.get_attribute(f"#step{i}", "data-state") for i in (1, 2, 3)] == ["done", "done", "current"]
+    assert pg.is_enabled("#copy-btn") and pg.is_enabled("#csv-btn")
+    pg.evaluate("window.confirm = () => true")
+    pg.click("#clear-btn")
+    assert pg.is_disabled("#copy-btn") and pg.is_disabled("#csv-btn") and pg.is_visible("#step3-empty")
+    assert pg.get_attribute("#step2", "data-state") == "current" and pg.get_attribute("#step3", "data-state") == "todo"
     b.close()
 print("page errors:", errors)
 print("csp:", csp)
