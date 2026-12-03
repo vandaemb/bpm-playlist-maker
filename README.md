@@ -23,7 +23,7 @@ Dit schrijft `public/data/bpm-<N>.json` (één bestand per blok van 10 BPM, zoda
 **Let op:**
 - **Tempo's zijn schattingen** van Spotify; sommige nummers hebben dubbel of half tempo (bv. 60 i.p.v. 120).
 - **Jaar** is het jaar van het album waarop het nummer staat; bij heruitgaves of compilaties kan dat later zijn dan het origineel.
-- De lijst is een **momentopname** (2024) en bevat dus geen nieuwere nummers.
+- De lijst is een **momentopname** (tot en met 2025) en bevat dus geen nieuwere nummers.
 - **Genre** is het genre van de artiest en op tags gebaseerd ("pop" vindt ook "dance pop"); leeg laten zoekt in alle genres.
 
 ## Installatie (Cloudflare Pages, gratis)
@@ -62,7 +62,7 @@ python3 test/e2e-export.py    # browsertest: Spotify-redirect (PKCE), verbonden 
 - **Stijl**: minimalistisch (Apple-achtig), gericht op joggen/sporten: groot BPM-bereik met één schuif met twee handvatten (de band = het tempobereik, dus de marge), een rustig startnummer (borstnummer) voor het BPM-bereik, een vaste stappenbalk (groen = klaar, aqua = nu aan de beurt, grijs = nog niet), één lichte stijl zonder donkere modus, vrij genre-veld ingeklapt, een achtergrondfoto van een loopster op een bospad (`public/bg.jpg`, Gregory Costa via Pexels, Pexels-licentie, vermeld in de voettekst) achter een donkere laag, een infolijn die zegt bij welke activiteit het tempo past (wandelen, joggen, lopen, sprint, cooldown), genre-chips (tik = opnemen, nogmaals = uitsluiten, plus een vrij tekstveld) en jaren altijd zichtbaar, drie duidelijke stappen (1 parameters, 2 playlist samenstellen, 3 kopiëren naar Spotify of CSV), FAQ onderaan. Logo: `public/logo.svg` (ook favicon).
 - **Talen (NL/EN/FR/DE)**: alle teksten staan in `public/js/i18n.js`. Knoppen bovenaan wisselen meteen van taal, zonder pagina te herladen (keuze wordt onthouden). Een taal toevoegen = een blok in dat bestand + de taalcode in `LANGS` + een knop in `index.html`. `node test/run.mjs` controleert dat elke taal dezelfde sleutels heeft.
 - **Genreveld**: `pop, rock` = pop of rock, `dance pop` = beide woorden in dezelfde tag, `pop -rap` (of `pop not rap`) = pop zonder rap. Staat uitgelegd in de FAQ.
-- De dataset loopt tot en met 2024; dit staat bij de zoekknop, in de FAQ en hierboven.
+- De dataset loopt tot en met 2025; dit staat bij de zoekknop, in de FAQ en hierboven.
 
 ## Tweede bron
 
@@ -83,3 +83,7 @@ De knop "Kopieer Spotify-links" zet alle links onder elkaar op het klembord. Pla
     node tools/build-pages.mjs
 
 Bron: `src/app.html` (sjabloon), `public/js/i18n.js` (vertalingen) en `tools/content/*.mjs` (gidsen, tempoteksten). Pas die aan, draai het script en commit de output (Cloudflare heeft geen build-commando nodig). `python3 tools/make-images.py` maakt `og.jpg` en `apple-touch-icon.png`. Tests: `node test/run.mjs` en `python3 test/e2e.py` (met `node test/e2e-server.mjs` actief).
+
+## Embeat-data (2025)
+
+Nummers tot en met 2025 komen uit **[Embeat 45M Spotify Tracks](https://github.com/gdstudio-org/Embeat)** (GD Studio, CC BY-NC 4.0). De maker gaf toestemming voor gebruik op deze site, mits de GitHub-link als bron vermeld wordt (staat in de footer; zie issue #3 in hun repo). Werkwijze: `embeat-extract.py` filtert de Parquet-bestanden lokaal tot `embeat-subset.csv`, daarna voegt `python3 tools/add-embeat.py embeat-subset.csv` die toe aan `public/data/`. Daarna `node tools/build-pages.mjs` draaien.

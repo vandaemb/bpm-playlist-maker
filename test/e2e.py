@@ -229,7 +229,7 @@ with sync_playwright() as p:
     pg.goto("http://127.0.0.1:8799/en/guides/running-cadence/")
     pg.click("text=find songs around 150 BPM")
     wait_until(lambda: "/en/" in pg.url and "bpm=150" in pg.url)
-    assert pg.inner_text("#bpm-label").replace("\u2013", "-").replace("\u00a0", "").replace("\u202f", "").replace(" ", "") == "147-153"
+    wait_until(lambda: pg.inner_text("#bpm-label").replace("\u2013", "-").replace("\u00a0", "").replace("\u202f", "").replace(" ", "") == "147-153")
     pg.goto("http://127.0.0.1:8799/playlist/170-bpm/")
     assert pg.locator("table.tracks tbody tr").count() == 25
     pg.click(".cta a.btn-link")

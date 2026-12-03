@@ -191,7 +191,7 @@ function shell({ lang, headHtml, homeHref, langsHtml, body }) {
   </main>
   <footer>
     ${footNav(lang)}
-    <p><span>${esc(D["footer.pre"])}</span> <a href="https://zenodo.org/records/11453410" target="_blank" rel="noopener">Almost a million Spotify tracks</a>, <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset</a> <span>${esc(D["footer.post"])}</span></p>
+    <p><span>${esc(D["footer.pre"])}</span> <a href="https://zenodo.org/records/11453410" target="_blank" rel="noopener">Almost a million Spotify tracks</a>, <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset</a>, <a href="https://github.com/gdstudio-org/Embeat" target="_blank" rel="noopener">Embeat</a> <span>${esc(D["footer.post"])}</span></p>
     <p class="credit"><span>${esc(D["footer.photo"])}</span>: <a href="https://www.pexels.com/nl-nl/foto/vrouw-mevrouw-berg-wandelen-5733614/" target="_blank" rel="noopener">Gregory Costa / Pexels</a></p>
   </footer>
 </body>

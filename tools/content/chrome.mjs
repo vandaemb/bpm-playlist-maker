@@ -4,28 +4,28 @@ export const LANGS = ["nl", "en", "fr", "de"];
 export const PREFIX = { nl: "", en: "/en", fr: "/fr", de: "/de" };
 export const LOCALE = { nl: "nl_BE", en: "en_GB", fr: "fr_BE", de: "de_DE" };
 export const GUIDE_SECTION = { nl: "gids", en: "guides", fr: "guides", de: "ratgeber" };
-export const TRACKS = 150359;
+export const TRACKS = 530586;
 
 // Metadata van de tool-pagina (startpagina per taal)
 export const TOOL = {
   nl: {
     title: "BPM Playlist: zoek nummers op tempo voor joggen en wandelen",
-    desc: "Kies je tempo in BPM, een genre en een periode en vind nummers op jouw ritme uit ruim 150.000 titels. Gratis, zonder account. Kopieer de links naar Spotify.",
+    desc: "Kies je tempo in BPM, een genre en een periode en vind nummers op jouw ritme uit ruim 500.000 titels. Gratis, zonder account. Kopieer de links naar Spotify.",
     ogAlt: "BPM Playlist: loop op het ritme",
   },
   en: {
     title: "BPM Playlist: find songs by tempo for running and walking",
-    desc: "Pick your tempo in BPM, a genre and a period and find songs at your pace from over 150,000 tracks. Free, no account. Copy the links straight into Spotify.",
+    desc: "Pick your tempo in BPM, a genre and a period and find songs at your pace from over 500,000 tracks. Free, no account. Copy the links straight into Spotify.",
     ogAlt: "BPM Playlist: run to the rhythm",
   },
   fr: {
     title: "BPM Playlist : trouve des titres selon le tempo pour courir",
-    desc: "Choisis ton tempo en BPM, un genre et une période et trouve des titres à ton rythme parmi plus de 150 000. Gratuit, sans compte. Copie les liens dans Spotify.",
+    desc: "Choisis ton tempo en BPM, un genre et une période et trouve des titres à ton rythme parmi plus de 500 000. Gratuit, sans compte. Copie les liens dans Spotify.",
     ogAlt: "BPM Playlist : cours en rythme",
   },
   de: {
     title: "BPM Playlist: Songs nach Tempo für Joggen und Walking finden",
-    desc: "Wähle dein Tempo in BPM, ein Genre und einen Zeitraum und finde Songs in deinem Takt aus über 150.000 Titeln. Kostenlos, ohne Konto. Links direkt in Spotify.",
+    desc: "Wähle dein Tempo in BPM, ein Genre und einen Zeitraum und finde Songs in deinem Takt aus über 500.000 Titeln. Kostenlos, ohne Konto. Links direkt in Spotify.",
     ogAlt: "BPM Playlist: lauf im Takt",
   },
 };
